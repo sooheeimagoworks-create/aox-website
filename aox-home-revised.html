@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AOX — Full-Arch Workflow Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --p0:#F5E6FF; --p1:#E4C5FF; --p2:#C980FF; --p3:#A800FF;
+  --p4:#8B00D2; --p5:#69009F; --p6:#3D005C;
+  --n1:#F9F7FC; --n2:#F1EEF6; --n3:#E6E0EF;
+  --n5:#8F7FAA; --n6:#5C4D76; --n7:#2D1F47; --n8:#150A2E;
+  --white:#fff;
+  --font-h:'Plus Jakarta Sans',sans-serif;
+  --font-b:'Inter',sans-serif;
+}
+body { font-family: var(--font-b); background: var(--white); color: var(--n8); -webkit-font-smoothing: antialiased; line-height: 1.6; }
+
+/* TOP BAR */
+.top-bar { position: sticky; top: 0; z-index: 200; background: var(--n8); height: 36px; display: flex; align-items: center; justify-content: center; gap: 28px; font-size: 12px; color: rgba(255,255,255,0.55); }
+.top-bar a { color: rgba(255,255,255,0.55); text-decoration: none; }
+.top-bar .sep { color: rgba(255,255,255,0.2); }
+.top-bar .tb-cta { background: var(--p4); color: #fff; padding: 3px 12px; border-radius: 5px; font-weight: 600; font-size: 11px; text-decoration: none; }
+
+/* GNB */
+.gnb { position: sticky; top: 36px; z-index: 100; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--n3); height: 64px; display: flex; align-items: center; padding: 0 80px; }
+.gnb-logo { display: flex; align-items: center; gap: 10px; margin-right: 48px; text-decoration: none; }
+.gnb-logo-mark { width: 30px; height: 30px; background: var(--p4); border-radius: 8px; }
+.gnb-logo-text { font-family: var(--font-h); font-size: 18px; font-weight: 800; color: var(--n8); }
+.gnb-links { display: flex; align-items: center; flex: 1; list-style: none; }
+.gnb-item { position: relative; }
+.gnb-link { display: flex; align-items: center; gap: 4px; padding: 0 16px; height: 64px; font-size: 13px; font-weight: 600; color: var(--n6); text-decoration: none; transition: color .2s; white-space: nowrap; }
+.gnb-link:hover { color: var(--p4); }
+.gnb-dropdown { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid var(--n3); border-radius: 12px; padding: 8px; min-width: 240px; box-shadow: 0 8px 32px rgba(139,0,210,0.1); z-index: 200; }
+.gnb-item:hover .gnb-dropdown { display: block; }
+.gnb-dd-item { display: block; padding: 10px 14px; border-radius: 8px; text-decoration: none; font-size: 13px; color: var(--n7); font-weight: 500; transition: background .15s; }
+.gnb-dd-item:hover { background: var(--n1); color: var(--p4); }
+.gnb-dd-item span { display: block; font-size: 11px; color: var(--n5); font-weight: 400; margin-top: 1px; }
+.gnb-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.gnb-signin { font-size: 13px; font-weight: 600; color: var(--n6); text-decoration: none; }
+.gnb-cta { background: var(--p4); color: #fff; font-size: 12px; font-weight: 700; padding: 8px 18px; border-radius: 8px; text-decoration: none; }
+.gnb-cta:hover { background: var(--p5); }
+
+/* HERO */
+.hero { padding: 72px 80px 64px; background: var(--white); position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 580px; height: 580px; background: radial-gradient(circle, rgba(168,0,255,0.06) 0%, transparent 70%); pointer-events: none; }
+.hero-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; position: relative; }
+.hero-badge { display: inline-flex; align-items: center; gap: 7px; padding: 5px 14px; border-radius: 100px; background: var(--p0); border: 1px solid var(--p1); font-size: 11px; font-weight: 700; color: var(--p4); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 22px; }
+.hero-badge-dot { width: 6px; height: 6px; background: var(--p3); border-radius: 50%; }
+.hero h1 { font-family: var(--font-h); font-size: 56px; font-weight: 800; line-height: 1.05; letter-spacing: -1px; color: var(--n8); margin-bottom: 20px; }
+.hero h1 em { font-style: normal; color: var(--p4); }
+.hero-sub { font-size: 17px; color: var(--n6); max-width: 540px; line-height: 1.65; margin-bottom: 30px; }
+.hero-ctas { display: flex; gap: 12px; margin-bottom: 22px; }
+.hero-btn-primary { padding: 13px 28px; background: var(--p4); color: #fff; border-radius: 12px; font-size: 14px; font-weight: 700; text-decoration: none; transition: background .2s; }
+.hero-btn-primary:hover { background: var(--p5); }
+.hero-btn-secondary { padding: 13px 28px; background: #fff; color: var(--n7); border: 1.5px solid var(--n3); border-radius: 12px; font-size: 14px; font-weight: 700; text-decoration: none; }
+.hero-btn-secondary:hover { border-color: var(--p4); color: var(--p4); }
+.hero-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.hero-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--n1); border: 1px solid var(--n3); border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--n7); }
+.hero-chip::before { content: '✓'; color: var(--p4); font-weight: 700; }
+.hero-visual { aspect-ratio: 1/1; background: linear-gradient(140deg, var(--n1), var(--n2)); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--n5); font-size: 13px; }
+.hero-visual-icon { font-size: 64px; opacity: 0.45; }
+
+/* SECTION COMMON */
+.section-label { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--p4); margin-bottom: 12px; }
+.section-label.light { color: var(--p2); }
+
+/* ════════════════════════════════════════════════════════ */
+/* FRICTION SECTION (merged Sections 2 + 3, hover-flip cards) */
+/* ════════════════════════════════════════════════════════ */
+.friction-section { padding: 96px 80px; background: linear-gradient(180deg, var(--n8) 0%, var(--n7) 100%); color: #fff; position: relative; overflow: hidden; }
+.friction-section::before { content: ''; position: absolute; top: -200px; left: -100px; width: 700px; height: 700px; background: radial-gradient(circle, rgba(168,0,255,0.2) 0%, transparent 60%); pointer-events: none; }
+.friction-section::after { content: ''; position: absolute; bottom: -200px; right: -100px; width: 700px; height: 700px; background: radial-gradient(circle, rgba(105,0,159,0.18) 0%, transparent 60%); pointer-events: none; }
+.friction-header { max-width: 760px; margin: 0 auto 56px; text-align: center; position: relative; z-index: 2; }
+.friction-header h2 { font-family: var(--font-h); font-size: 42px; font-weight: 800; line-height: 1.15; letter-spacing: -.5px; margin-bottom: 16px; }
+.friction-header h2 em { font-style: normal; color: var(--p2); }
+.friction-header p { font-size: 16px; color: rgba(255,255,255,0.55); line-height: 1.65; }
+.friction-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; }
+.friction-card { perspective: 1200px; height: 360px; }
+.friction-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.65s cubic-bezier(.5,.05,.3,1); transform-style: preserve-3d; }
+.friction-card:hover .friction-card-inner { transform: rotateY(180deg); }
+.friction-front, .friction-back { position: absolute; width: 100%; height: 100%; border-radius: 22px; padding: 40px 32px; display: flex; flex-direction: column; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.friction-front { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); }
+.friction-back { background: linear-gradient(160deg, var(--p4), var(--p5)); border: 1px solid rgba(168,0,255,0.6); transform: rotateY(180deg); }
+.friction-num { font-family: var(--font-h); font-size: 11px; font-weight: 800; letter-spacing: 2px; color: rgba(255,255,255,0.45); margin-bottom: 24px; }
+.friction-back .friction-num { color: rgba(255,255,255,0.7); }
+.friction-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(168,0,255,0.18); border: 1px solid rgba(168,0,255,0.4); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 22px; }
+.friction-back .friction-icon { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.3); }
+.friction-title { font-family: var(--font-h); font-size: 20px; font-weight: 800; line-height: 1.3; margin-bottom: 14px; color: #fff; }
+.friction-body { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.65; flex: 1; }
+.friction-back .friction-body { color: rgba(255,255,255,0.92); }
+.friction-back .friction-body strong { color: #fff; font-weight: 700; }
+.friction-flip-hint { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: rgba(255,255,255,0.4); margin-top: auto; display: flex; align-items: center; gap: 6px; text-transform: uppercase; }
+.friction-back .friction-flip-hint { color: rgba(255,255,255,0.65); }
+.friction-back-eyebrow { font-family: var(--font-h); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 12px; }
+.friction-hint-bar { max-width: 1280px; margin: 36px auto 0; text-align: center; font-size: 12px; color: rgba(255,255,255,0.4); position: relative; z-index: 2; }
+
+/* ════════════════════════════════════════════════════════ */
+/* WHERE ARE YOU? (Segmentation)                            */
+/* ════════════════════════════════════════════════════════ */
+.where-section { padding: 96px 80px; background: var(--white); }
+.where-section h2 { font-family: var(--font-h); font-size: 38px; font-weight: 800; color: var(--n8); margin-bottom: 14px; letter-spacing: -.5px; }
+.where-section > p { font-size: 16px; color: var(--n6); margin-bottom: 48px; max-width: 580px; }
+.where-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1280px; }
+.where-card { background: var(--n1); border: 1px solid var(--n3); border-radius: 20px; padding: 36px 32px; display: flex; flex-direction: column; transition: all .25s; }
+.where-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(139,0,210,0.08); border-color: var(--p1); }
+.where-card.dark { background: var(--n8); border-color: var(--n7); color: #fff; }
+.where-card-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--p4); margin-bottom: 16px; }
+.where-card.dark .where-card-eyebrow { color: var(--p2); }
+.where-card h3 { font-family: var(--font-h); font-size: 22px; font-weight: 800; line-height: 1.25; color: var(--n8); margin-bottom: 14px; }
+.where-card.dark h3 { color: #fff; }
+.where-card p { font-size: 14px; color: var(--n6); line-height: 1.65; flex: 1; margin-bottom: 24px; }
+.where-card.dark p { color: rgba(255,255,255,0.6); }
+.where-cta { display: inline-flex; align-items: center; gap: 6px; padding: 11px 20px; background: var(--p4); color: #fff; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; align-self: flex-start; transition: background .2s; }
+.where-cta:hover { background: var(--p5); }
+.where-card.dark .where-cta { background: var(--p3); }
+.where-card.dark .where-cta:hover { background: var(--p2); color: var(--n8); }
+
+/* ════════════════════════════════════════════════════════ */
+/* WORKFLOW SECTION — Customizable, simplified, scenarios   */
+/* ════════════════════════════════════════════════════════ */
+.workflow-section { padding: 96px 80px; background: var(--n1); position: relative; overflow: hidden; }
+.workflow-section::before { content: ''; position: absolute; top: -100px; right: -100px; width: 480px; height: 480px; background: radial-gradient(circle, rgba(168,0,255,0.05) 0%, transparent 70%); pointer-events: none; }
+.workflow-header { max-width: 1280px; margin: 0 auto 56px; position: relative; z-index: 2; }
+.workflow-header h2 { font-family: var(--font-h); font-size: 42px; font-weight: 800; line-height: 1.15; color: var(--n8); margin-bottom: 14px; letter-spacing: -.5px; max-width: 760px; }
+.workflow-header h2 em { font-style: normal; color: var(--p4); }
+.workflow-header p { font-size: 16px; color: var(--n6); line-height: 1.65; max-width: 680px; }
+
+/* Main timeline (clean, no bullets) */
+.wf-diagram { background: #fff; border: 1px solid var(--n3); border-radius: 22px; padding: 48px 40px 40px; max-width: 1280px; margin: 0 auto; position: relative; z-index: 2; }
+.wf-deliverables-row { display: grid; grid-template-columns: 60px repeat(6, 1fr); gap: 12px; margin-bottom: 22px; align-items: end; }
+.wf-deliverable { text-align: center; font-family: var(--font-h); font-size: 12px; font-weight: 700; color: var(--p4); line-height: 1.4; padding: 0 6px; }
+.wf-deliverable.empty { visibility: hidden; }
+.wf-deliverable-arrow { display: block; font-size: 16px; color: var(--p4); margin-top: 6px; }
+.wf-timeline-bar { position: relative; height: 4px; background: linear-gradient(to right, var(--p4) 0%, var(--p4) 45%, var(--n5) 45%, var(--n5) 55%, var(--p4) 55%, var(--p4) 100%); border-radius: 2px; margin: 0 30px 0 90px; }
+.wf-healing-pill { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #fff; border: 2px solid var(--n7); border-radius: 100px; padding: 6px 16px; font-size: 11px; font-weight: 700; color: var(--n7); white-space: nowrap; z-index: 2; }
+.wf-visits-row { display: grid; grid-template-columns: 60px repeat(6, 1fr); gap: 12px; margin-top: 26px; align-items: start; }
+.wf-patient-label { font-family: var(--font-h); font-size: 13px; font-weight: 800; color: var(--n8); padding-top: 22px; }
+.wf-visit-cell { text-align: center; position: relative; padding-top: 0; }
+.wf-visit-num { display: inline-block; background: var(--n8); color: #fff; padding: 3px 12px; border-radius: 4px; font-family: var(--font-h); font-size: 11px; font-weight: 800; margin-bottom: 12px; }
+.wf-visit-icon { width: 54px; height: 54px; border-radius: 14px; background: var(--n1); border: 1.5px solid var(--n3); display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 12px; }
+.wf-visit-title { font-family: var(--font-h); font-size: 14px; font-weight: 800; color: var(--n8); line-height: 1.3; }
+
+/* Legend */
+.wf-legend { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 32px; padding-top: 24px; border-top: 1px dashed var(--n3); flex-wrap: wrap; }
+.wf-legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--n6); font-weight: 600; }
+.wf-legend-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+.wf-legend-dot.required { background: var(--p4); }
+.wf-legend-dot.standard { background: #fff; border: 2px solid var(--p4); }
+.wf-legend-dot.optional { background: #fff; border: 2px dashed var(--p2); }
+
+/* Scenarios block */
+.wf-scenarios { max-width: 1280px; margin: 40px auto 0; position: relative; z-index: 2; }
+.wf-scenarios-title { font-family: var(--font-h); font-size: 22px; font-weight: 800; color: var(--n8); margin-bottom: 8px; letter-spacing: -.3px; }
+.wf-scenarios-sub { font-size: 14px; color: var(--n6); margin-bottom: 24px; }
+.wf-scenario-list { display: flex; flex-direction: column; gap: 14px; }
+.wf-scenario { display: grid; grid-template-columns: 240px 1fr 1fr; gap: 24px; background: #fff; border: 1px solid var(--n3); border-radius: 14px; padding: 20px 24px; align-items: center; transition: all .2s; }
+.wf-scenario:hover { border-color: var(--p1); box-shadow: 0 6px 18px rgba(139,0,210,0.06); }
+.wf-scenario-label { font-family: var(--font-h); font-size: 14px; font-weight: 800; color: var(--n8); line-height: 1.3; }
+.wf-scenario-label small { display: block; font-family: var(--font-b); font-size: 11px; color: var(--n5); font-weight: 500; margin-top: 4px; }
+.wf-scenario-dots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; align-items: center; }
+.wf-dot { width: 100%; aspect-ratio: 1; max-width: 22px; max-height: 22px; border-radius: 50%; justify-self: center; position: relative; }
+.wf-dot.on { background: var(--p4); }
+.wf-dot.off { background: transparent; border: 2px solid var(--n3); }
+.wf-dot.add { background: var(--p2); border: 2px dashed var(--p4); }
+.wf-dot.add::after { content: '+'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 800; }
+.wf-scenario-note { font-size: 12px; color: var(--n6); line-height: 1.55; padding-left: 16px; border-left: 1px solid var(--n3); }
+.wf-scenario-note strong { color: var(--p4); font-weight: 700; }
+
+/* TESTIMONIAL */
+.testimonial-section { padding: 96px 80px; background: var(--white); }
+.testimonial-section h2 { font-family: var(--font-h); font-size: 38px; font-weight: 800; color: var(--n8); margin-bottom: 48px; letter-spacing: -.5px; }
+.testimonial-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 16px; max-width: 1280px; }
+.t-card { background: var(--n1); border: 1px solid var(--n3); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; }
+.t-card.main { background: var(--n8); color: #fff; }
+.t-card.placeholder { border-style: dashed; align-items: center; justify-content: center; text-align: center; color: var(--n5); }
+.t-quote { font-size: 14px; line-height: 1.65; font-style: italic; margin-bottom: 22px; flex: 1; }
+.t-card.main .t-quote { color: rgba(255,255,255,0.92); }
+.t-author { display: flex; align-items: center; gap: 12px; }
+.t-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--p0); border: 2px solid var(--p1); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.t-card.main .t-avatar { background: rgba(168,0,255,0.25); border-color: rgba(168,0,255,0.4); }
+.t-name { font-size: 13px; font-weight: 700; color: var(--n8); }
+.t-card.main .t-name { color: #fff; }
+.t-role { font-size: 11px; color: var(--n5); margin-top: 2px; }
+.t-card.main .t-role { color: rgba(255,255,255,0.55); }
+
+/* CTA STRIP */
+.cta-strip-section { padding: 80px 80px; background: var(--n1); }
+.cta-strip { background: var(--n8); border-radius: 22px; padding: 48px 56px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; align-items: center; max-width: 1280px; margin: 0 auto; position: relative; overflow: hidden; }
+.cta-strip::before { content: ''; position: absolute; top: -120px; right: -80px; width: 480px; height: 480px; background: radial-gradient(circle, rgba(168,0,255,0.25) 0%, transparent 60%); pointer-events: none; }
+.cta-strip-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--p2); margin-bottom: 12px; position: relative; }
+.cta-strip h2 { font-family: var(--font-h); font-size: 32px; font-weight: 800; color: #fff; line-height: 1.2; letter-spacing: -.5px; margin-bottom: 14px; position: relative; }
+.cta-strip p { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.65; position: relative; }
+.cta-strip-ctas { display: flex; gap: 12px; align-items: center; justify-content: flex-end; position: relative; flex-wrap: wrap; }
+.cta-strip-primary { padding: 14px 26px; background: var(--p3); color: #fff; border-radius: 11px; font-size: 13px; font-weight: 800; text-decoration: none; }
+.cta-strip-primary:hover { background: var(--p4); }
+.cta-strip-secondary { padding: 14px 26px; background: transparent; color: rgba(255,255,255,0.7); border: 1.5px solid rgba(255,255,255,0.2); border-radius: 11px; font-size: 13px; font-weight: 700; text-decoration: none; }
+.cta-strip-secondary:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+
+/* FAQ */
+.faq-section { padding: 96px 80px; background: var(--white); }
+.faq-header { text-align: center; margin-bottom: 48px; }
+.faq-header h2 { font-family: var(--font-h); font-size: 38px; font-weight: 800; color: var(--n8); letter-spacing: -.5px; }
+.faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faq-item { background: var(--n1); border: 1px solid var(--n3); border-radius: 14px; overflow: hidden; transition: all .2s; }
+.faq-item[open] { border-color: var(--p1); box-shadow: 0 6px 20px rgba(139,0,210,0.05); background: #fff; }
+.faq-item summary { padding: 20px 24px; cursor: pointer; font-family: var(--font-h); font-size: 15px; font-weight: 700; color: var(--n8); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; transition: color .15s; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: '＋'; font-size: 20px; color: var(--p4); flex-shrink: 0; transition: transform .2s; }
+.faq-item[open] summary::after { content: '−'; }
+.faq-item summary:hover { color: var(--p4); }
+.faq-answer { padding: 0 24px 22px; font-size: 14px; color: var(--n6); line-height: 1.7; }
+.faq-answer strong { color: var(--n8); font-weight: 700; }
+.faq-answer-shared { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 4px 10px; background: var(--p0); border-radius: 100px; font-size: 10px; font-weight: 700; color: var(--p4); text-transform: uppercase; letter-spacing: 1px; }
+
+/* FOOTER */
+.footer { background: var(--n8); padding: 64px 80px 40px; }
+.footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.footer-logo-mark { width: 28px; height: 28px; background: var(--p4); border-radius: 7px; }
+.footer-logo-text { font-family: var(--font-h); font-size: 17px; font-weight: 800; color: #fff; }
+.footer-desc { font-size: 12px; color: rgba(255,255,255,0.3); line-height: 1.7; }
+.footer-col-title { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 16px; }
+.footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none; margin-bottom: 9px; transition: color .2s; }
+.footer-col a:hover { color: #fff; }
+.footer-bottom { padding-top: 28px; font-size: 11px; color: rgba(255,255,255,0.2); }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <a href="tel:+19726801660">📞 (972) 680-1660</a>
+  <span class="sep">|</span>
+  <a href="mailto:info@aoxco.com">✉ info@aoxco.com</a>
+  <span class="sep">|</span>
+  <span>Mon–Fri 8am–5pm CT</span>
+  <span class="sep">|</span>
+  <a href="/get-started" class="tb-cta">Book a Consult →</a>
+</div>
+
+<!-- GNB -->
+<nav class="gnb">
+  <a href="/" class="gnb-logo">
+    <div class="gnb-logo-mark"></div>
+    <span class="gnb-logo-text">AOX</span>
+  </a>
+  <ul class="gnb-links">
+    <li class="gnb-item">
+      <a href="/solutions" class="gnb-link">Solutions ▾</a>
+      <div class="gnb-dropdown">
+        <a href="/solutions/all-on-x" class="gnb-dd-item">All-on-X <span>AOX 0–6 full-arch system</span></a>
+        <a href="/solutions/more-restorations" class="gnb-dd-item">More Restorations <span>Crowns, abutments &amp; veneers</span></a>
+        <a href="/solutions/dentures" class="gnb-dd-item">Dentures <span>Full, partial &amp; flexible</span></a>
+      </div>
+    </li>
+    <li class="gnb-item"><a href="/solutions/design-services" class="gnb-link">Design Services</a></li>
+    <li class="gnb-item">
+      <a href="/resources" class="gnb-link">Resources ▾</a>
+      <div class="gnb-dropdown">
+        <a href="/resources/cases" class="gnb-dd-item">Cases</a>
+        <a href="/resources/how-to-start" class="gnb-dd-item">How to Start</a>
+        <a href="/resources/education" class="gnb-dd-item">Education</a>
+        <a href="/resources/blog" class="gnb-dd-item">Blog</a>
+      </div>
+    </li>
+    <li class="gnb-item"><a href="/about" class="gnb-link">About</a></li>
+  </ul>
+  <div class="gnb-actions">
+    <a href="/signin" class="gnb-signin">Sign In</a>
+    <a href="/get-started" class="gnb-cta">Book a Consult</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Full-Arch Workflow Center
+      </div>
+      <h1>Full-arch without<br>the usual <em>trade-offs.</em></h1>
+      <p class="hero-sub">Full-arch shouldn't be this hard. AOX rebuilt the workflow — planning, design, manufacturing, and support all under one roof — to back you up at every step.</p>
+      <div class="hero-ctas">
+        <a href="/get-started" class="hero-btn-primary">Book a Consult</a>
+        <a href="/signup" class="hero-btn-secondary">Sign Up</a>
+      </div>
+      <div class="hero-chips">
+        <span class="hero-chip">AI-powered design</span>
+        <span class="hero-chip">100% in-house · Dallas, TX</span>
+        <span class="hero-chip">Real team support</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-visual-icon">🦷</div>
+      <div>Hero photo · Full-arch case</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- FRICTION SECTION (merged) — hover-flip cards            -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section class="friction-section">
+  <div class="friction-header">
+    <div class="section-label light">Why Full-Arch Is Still Hard</div>
+    <h2>Three Friction Points. <em>One Lab That Removes Them.</em></h2>
+    <p>AOX rebuilt the full-arch workflow around the three things that go wrong most. Hover each card to see how.</p>
+  </div>
+
+  <div class="friction-grid">
+
+    <!-- CARD 1 — Equipment -->
+    <div class="friction-card">
+      <div class="friction-card-inner">
+        <!-- FRONT (Problem) -->
+        <div class="friction-front">
+          <div class="friction-num">01 · The Problem</div>
+          <div class="friction-icon">🛠️</div>
+          <div class="friction-title">Equipment shouldn't gate the case.</div>
+          <p class="friction-body">Photogrammetry devices, full-arch scanbodies, proprietary platforms — too much gear blocks too many clinics from starting full-arch.</p>
+          <div class="friction-flip-hint">↻ Hover for how AOX solves it</div>
+        </div>
+        <!-- BACK (Solution) -->
+        <div class="friction-back">
+          <div class="friction-back-eyebrow">AOX Solution</div>
+          <div class="friction-icon">✓</div>
+          <div class="friction-title">Equipment-agnostic intake.</div>
+          <p class="friction-body"><strong>No photogrammetry required.</strong> Any IOS, any scanbody works. Need a full-arch scanbody? AOX provides one on request (fee applies).</p>
+          <div class="friction-flip-hint">— Card 1 of 3 —</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 — Consistency -->
+    <div class="friction-card">
+      <div class="friction-card-inner">
+        <div class="friction-front">
+          <div class="friction-num">02 · The Problem</div>
+          <div class="friction-icon">🎯</div>
+          <div class="friction-title">Quality shouldn't depend on which technician picked up the file.</div>
+          <p class="friction-body">Human-only labs produce results that vary case by case. When passive fit is non-negotiable, consistency has to be structural — not talent-dependent.</p>
+          <div class="friction-flip-hint">↻ Hover for how AOX solves it</div>
+        </div>
+        <div class="friction-back">
+          <div class="friction-back-eyebrow">AOX Solution</div>
+          <div class="friction-icon">🤖</div>
+          <div class="friction-title">AI engine + accuracy verification.</div>
+          <p class="friction-body"><strong>Case 1 looks like case 100.</strong> Proprietary AI produces the same verified passive-fit result every time. Passive fit verified before production.</p>
+          <div class="friction-flip-hint">— Card 2 of 3 —</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 — Coordination -->
+    <div class="friction-card">
+      <div class="friction-card-inner">
+        <div class="friction-front">
+          <div class="friction-num">03 · The Problem</div>
+          <div class="friction-icon">⏱️</div>
+          <div class="friction-title">Surgery day shouldn't wait for handoffs.</div>
+          <p class="friction-body">Design lab → mill lab → clinic. Every handoff is a delay risk — and surgery day is the worst possible time for one.</p>
+          <div class="friction-flip-hint">↻ Hover for how AOX solves it</div>
+        </div>
+        <div class="friction-back">
+          <div class="friction-back-eyebrow">AOX Solution</div>
+          <div class="friction-icon">🏭</div>
+          <div class="friction-title">Planning · Design · Manufacturing — one lab.</div>
+          <p class="friction-body"><strong>No third-party handoffs.</strong> AOX owns the full chain — so same-day provisionals stay same-day, and surgery-day timing stays in your control.</p>
+          <div class="friction-flip-hint">— Card 3 of 3 —</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="friction-hint-bar">Hover any card to flip · Tap on mobile</p>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- WHERE ARE YOU? Segmentation                              -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section class="where-section">
+  <div class="section-label">Find Your Path</div>
+  <h2>Where Are You in Full-Arch?</h2>
+  <p>Choose your starting point. AOX adapts to where you are.</p>
+
+  <div class="where-grid">
+    <div class="where-card">
+      <div class="where-card-eyebrow">For Full-Arch Clinics</div>
+      <h3>I'm placing cases. I need a better lab.</h3>
+      <p>You're done with drift. You know what a good workflow looks like. AOX is built for clinics who've outgrown inconsistent labs or proprietary ecosystems.</p>
+      <a href="/solutions/all-on-x" class="where-cta">See AOX 0–6 →</a>
+    </div>
+
+    <div class="where-card dark">
+      <div class="where-card-eyebrow">For DSO &amp; Bulk Design</div>
+      <h3>I'm scaling. I need design capacity.</h3>
+      <p>You have in-house production. What you need is consistent, high-throughput design that matches your volume — without hiring a team of technicians.</p>
+      <a href="/solutions/design-services" class="where-cta">See Design Services →</a>
+    </div>
+
+    <div class="where-card">
+      <div class="where-card-eyebrow">For Growing Clinics</div>
+      <h3>I'm not doing full-arch yet. Where do I start?</h3>
+      <p>Start with single-tooth cases on the same workflow. Get comfortable with AOX through guided training, then expand into full-arch when you're ready.</p>
+      <a href="/solutions/more-restorations" class="where-cta">See More Restorations →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- WORKFLOW SECTION — Customizable                          -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section class="workflow-section">
+  <div class="workflow-header">
+    <div class="section-label">The AOX Workflow</div>
+    <h2>Customize the Workflow to <em>Your Clinic.</em></h2>
+    <p>Six visits, five AOX deliverables — every step is independent. Add what you need, skip what you don't.</p>
+  </div>
+
+  <!-- Main diagram (simplified, no bullets) -->
+  <div class="wf-diagram">
+    <!-- Top: AOX deliverables -->
+    <div class="wf-deliverables-row">
+      <div class="wf-deliverable empty"></div>
+      <div class="wf-deliverable empty"></div>
+      <div class="wf-deliverable">Surgical Guide ·<br>Temp. Denture<span class="wf-deliverable-arrow">↑</span></div>
+      <div class="wf-deliverable">1-Day Printed<br>Fix Temp<span class="wf-deliverable-arrow">↑</span></div>
+      <div class="wf-deliverable">Verification<br>Jig<span class="wf-deliverable-arrow">↑</span></div>
+      <div class="wf-deliverable">Final Provisional ·<br>Milled Bar (opt.)<span class="wf-deliverable-arrow">↑</span></div>
+      <div class="wf-deliverable">Final<br>Prosthesis<span class="wf-deliverable-arrow">↑</span></div>
+    </div>
+
+    <!-- Timeline bar with healing -->
+    <div class="wf-timeline-bar">
+      <div class="wf-healing-pill">Healing · 3–6 months</div>
+    </div>
+
+    <!-- Bottom: Patient visits -->
+    <div class="wf-visits-row">
+      <div class="wf-patient-label">👤 Patient</div>
+      <div class="wf-visit-cell">
+        <div class="wf-visit-num">Visit 1</div>
+        <div class="wf-visit-icon">🦷</div>
+        <div class="wf-visit-title">Diagnosis</div>
+      </div>
+      <div class="wf-visit-cell">
+        <div class="wf-visit-num">Visit 2</div>
+        <div class="wf-visit-icon">🔩</div>
+        <div class="wf-visit-title">Surgery</div>
+      </div>
+      <div class="wf-visit-cell">
+        <div class="wf-visit-num">Visit 3</div>
+        <div class="wf-visit-icon">🪥</div>
+        <div class="wf-visit-title">Temporary<br>Setting</div>
+      </div>
+      <div class="wf-visit-cell">
+        <div class="wf-visit-num">Visit 4</div>
+        <div class="wf-visit-icon">🔍</div>
+        <div class="wf-visit-title">Jig Check &amp;<br>Final Scan</div>
+      </div>
+      <div class="wf-visit-cell">
+        <div class="wf-visit-num">Visit 5</div>
+        <div class="wf-visit-icon">⚙️</div>
+        <div class="wf-visit-title">Final<br>Provisional</div>
+      </div>
+      <div class="wf-visit-cell">
+        <div class="wf-visit-num">Visit 6</div>
+        <div class="wf-visit-icon">✨</div>
+        <div class="wf-visit-title">Final<br>Setting</div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="wf-legend">
+      <div class="wf-legend-item"><span class="wf-legend-dot required"></span> Required step</div>
+      <div class="wf-legend-item"><span class="wf-legend-dot standard"></span> Standard AOX deliverable</div>
+      <div class="wf-legend-item"><span class="wf-legend-dot optional"></span> Optional / add-on</div>
+    </div>
+  </div>
+
+  <!-- Scenarios -->
+  <div class="wf-scenarios">
+    <h3 class="wf-scenarios-title">How clinics actually run this.</h3>
+    <p class="wf-scenarios-sub">Same workflow, different configurations. Match yours.</p>
+
+    <div class="wf-scenario-list">
+
+      <div class="wf-scenario">
+        <div class="wf-scenario-label">
+          Standard fixed
+          <small>Most common · full sequence</small>
+        </div>
+        <div class="wf-scenario-dots">
+          <div class="wf-dot on"></div>
+          <div class="wf-dot on"></div>
+          <div class="wf-dot on"></div>
+          <div class="wf-dot on"></div>
+          <div class="wf-dot on"></div>
+          <div class="wf-dot on"></div>
+        </div>
+        <div class="wf-scenario-note">Full sequence end-to-end. <strong>Default AOX engagement.</strong></div>
+      </div>
+
+      <div class="wf-scenario">
+        <div class="wf-scenario-label">
+          Confident surgeon · fast-track
+          <small>Experienced operator, skip jig</small>
+        </div>
+        <div class="wf-scenario-dots">
+          <div class="wf-dot on"></div>
+          <div class="wf-dot on"></div>
+          <div class="wf-dot on"></div>
+          <div class="wf-dot off"></div>
+          <div class="wf-dot on"></div>
+          <div class="wf-dot on"></div>
+        </div>
+        <div class="wf-scenario-note"><strong>Verification jig skipped.</strong> Faster delivery cycle for surgeons confident in their scan accuracy.</div>
+      </div>
+
+      <div class="wf-scenario">
+        <div class="wf-scenario-label">
+          Bar-retained case
+          <small>Full sequence + bar verification</small>
+        </div>
+        <div class="wf-scenario-dots">
+          <div class="wf-dot on"></div>
+          <div class="wf-dot on"></div>
+          <div class="wf-dot on"></div>
+          <div class="wf-dot on"></div>
+          <div class="wf-dot add"></div>
+          <div class="wf-dot on"></div>
+        </div>
+        <div class="wf-scenario-note"><strong>Bar try-in + milled bar verification</strong> added at Visit 5 for bar-retained protocols.</div>
+      </div>
+
+      <div class="wf-scenario">
+        <div class="wf-scenario-label">
+          Picking up mid-case
+          <small>Final only · clinic handled the rest</small>
+        </div>
+        <div class="wf-scenario-dots">
+          <div class="wf-dot off"></div>
+          <div class="wf-dot off"></div>
+          <div class="wf-dot off"></div>
+          <div class="wf-dot off"></div>
+          <div class="wf-dot on"></div>
+          <div class="wf-dot on"></div>
+        </div>
+        <div class="wf-scenario-note"><strong>Final provisional + final prosthesis only.</strong> Clinic ran earlier steps in-house or with another lab.</div>
+      </div>
+
+      <div class="wf-scenario">
+        <div class="wf-scenario-label">
+          Surgical guide handoff
+          <small>Single-step engagement</small>
+        </div>
+        <div class="wf-scenario-dots">
+          <div class="wf-dot on"></div>
+          <div class="wf-dot off"></div>
+          <div class="wf-dot off"></div>
+          <div class="wf-dot off"></div>
+          <div class="wf-dot off"></div>
+          <div class="wf-dot off"></div>
+        </div>
+        <div class="wf-scenario-note"><strong>Surgical guide only.</strong> Clinic handles all subsequent restoration in-house.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <div class="section-label">What Clinics Say</div>
+  <h2>First Cases. Lasting Partnerships.</h2>
+
+  <div class="testimonial-grid">
+    <div class="t-card main">
+      <div class="t-quote">"Immediate loading, surgery-day ready. I've never had a provisional go this smoothly — and I've been doing full-arch for over a decade."</div>
+      <div class="t-author">
+        <div class="t-avatar">👨‍⚕️</div>
+        <div>
+          <div class="t-name">Dr. Abazie</div>
+          <div class="t-role">Full-arch implant specialist</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-card">
+      <div class="t-quote">"AOX fully understands our digital workflow and integrates seamlessly with how we work."</div>
+      <div class="t-author">
+        <div class="t-avatar">👩‍⚕️</div>
+        <div>
+          <div class="t-name">Dr. Sausha Toghranegar</div>
+          <div class="t-role">Implant-focused GP · Houston, TX</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-card placeholder">
+      <div style="font-size:24px;opacity:.3;margin-bottom:8px">💬</div>
+      <div style="font-size:12px;line-height:1.5"><strong>DSO / Bulk design</strong><br>quote to be collected<br><small style="color:var(--n5)">DSO · Design Services</small></div>
+    </div>
+
+    <div class="t-card placeholder">
+      <div style="font-size:24px;opacity:.3;margin-bottom:8px">💬</div>
+      <div style="font-size:12px;line-height:1.5"><strong>Growing clinic</strong><br>started w/ restoration,<br>moved into full-arch</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="cta-strip-section">
+  <div class="cta-strip">
+    <div>
+      <div class="cta-strip-eyebrow">Ready to Start?</div>
+      <h2>Book a Consult.<br>We'll Find the Right Fit.</h2>
+      <p>Whether you're ready to send your first case or still figuring out which service fits your practice — a 20-minute call with our team is the fastest way to get clarity.</p>
+    </div>
+    <div class="cta-strip-ctas">
+      <a href="/get-started" class="cta-strip-primary">Book a Consult →</a>
+      <a href="/resources" class="cta-strip-secondary">Not sure where to start?</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-header">
+    <div class="section-label" style="text-align:center;">FAQ</div>
+    <h2>Common Questions</h2>
+  </div>
+
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Where is AOX based, and do you serve clinics outside Dallas, TX?</summary>
+      <div class="faq-answer">
+        AOX is headquartered in <strong>Dallas, TX</strong>, with 100% in-house production. We work with implant clinics across the U.S. — same time zone for most practices, with chairside support available remotely or in person when needed.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>I've never done an All-on-X case before. Can I still start with AOX?</summary>
+      <div class="faq-answer">
+        <strong>Yes</strong> — AOX onboards first-time full-arch clinicians regularly. You don't need new equipment, a new protocol, or prior All-on-X experience. We provide 1:1 case planning, live design review, and remote or in-person chairside support from our Dallas team. Start with a real case — we'll walk you through every step.
+        <span class="faq-answer-shared">◇ Also covered on All-on-X</span>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does AOX only do All-on-X cases?</summary>
+      <div class="faq-answer">
+        <strong>No.</strong> AOX covers four solution areas: <strong>full-arch</strong> (All-on-X · AOX 0–6), <strong>everyday restorations</strong> (crowns, abutments, veneers), <strong>dentures</strong> (full, partial, flexible), and <strong>design-only services</strong> for clinics with in-house production. Same digital workflow across all of them — many clinics start with restorations or dentures and expand into full-arch over time.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Do I need to be fully digital to work with AOX?</summary>
+      <div class="faq-answer">
+        <strong>No.</strong> AOX accepts analog impressions, model scans, and intraoral scans (IOS) — whichever data you have. We support hybrid workflows so you can start as you are now and integrate digital tools step by step.
+        <span class="faq-answer-shared">◇ Also covered on All-on-X · More Restorations · Dentures</span>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How does AOX's AI design + technician verification work?</summary>
+      <div class="faq-answer">
+        Our proprietary AI analyzes your scan and generates a design within minutes, but <strong>every case is finalized by skilled technicians</strong> — ensuring proper occlusion, esthetics, and vertical dimension. You'll receive a preview before fabrication.
+        <span class="faq-answer-shared">◇ Also covered on All-on-X · Design Services</span>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        <div class="footer-logo-mark"></div>
+        <span class="footer-logo-text">AOX</span>
+      </div>
+      <p class="footer-desc">Full-arch focused full-service center with AI-powered design. Built for clinics that demand consistency at scale.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Solutions</div>
+      <a href="/solutions/all-on-x">All-on-X</a>
+      <a href="/solutions/more-restorations">More Restorations</a>
+      <a href="/solutions/dentures">Dentures</a>
+      <a href="/solutions/design-services">Design Services</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Resources</div>
+      <a href="/resources/cases">Cases</a>
+      <a href="/resources/education">Education</a>
+      <a href="/resources/how-to-start">How to Start</a>
+      <a href="/resources/blog">Blog</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Company</div>
+      <a href="/about/what-is-aox">What is AOX</a>
+      <a href="/about/partnership">Partnership</a>
+      <a href="/about/news">News</a>
+      <a href="/about/support">Support</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 AOX. All rights reserved. · Privacy · Terms</div>
+</footer>
+
+</body>
+</html>

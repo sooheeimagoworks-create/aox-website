@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Downloads — AOX</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --p0:#F5E6FF; --p1:#E4C5FF; --p2:#C980FF; --p3:#A800FF;
+  --p4:#8B00D2; --p5:#69009F; --p6:#3D005C;
+  --n1:#F9F7FC; --n2:#F1EEF6; --n3:#E6E0EF;
+  --n5:#8F7FAA; --n6:#5C4D76; --n7:#2D1F47; --n8:#150A2E;
+  --green:#1a8a4a; --green-light:#e6f7eb;
+  --white:#fff;
+  --font-h:'Plus Jakarta Sans',sans-serif;
+  --font-b:'Inter',sans-serif;
+}
+body { font-family: var(--font-b); background: var(--white); color: var(--n8); -webkit-font-smoothing: antialiased; line-height: 1.6; }
+
+/* TOP BAR */
+.top-bar { position: sticky; top: 0; z-index: 200; background: var(--n8); height: 36px; display: flex; align-items: center; justify-content: center; gap: 28px; font-size: 12px; color: rgba(255,255,255,0.55); }
+.top-bar a { color: rgba(255,255,255,0.55); text-decoration: none; }
+.top-bar .sep { color: rgba(255,255,255,0.2); }
+.top-bar .tb-cta { background: var(--p4); color: #fff; padding: 3px 12px; border-radius: 5px; font-weight: 600; font-size: 11px; text-decoration: none; }
+
+/* GNB */
+.gnb { position: sticky; top: 36px; z-index: 100; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--n3); height: 64px; display: flex; align-items: center; padding: 0 80px; }
+.gnb-logo { display: flex; align-items: center; gap: 10px; margin-right: 48px; text-decoration: none; }
+.gnb-logo-mark { width: 30px; height: 30px; background: var(--p4); border-radius: 8px; }
+.gnb-logo-text { font-family: var(--font-h); font-size: 18px; font-weight: 800; color: var(--n8); }
+.gnb-links { display: flex; align-items: center; flex: 1; list-style: none; }
+.gnb-item { position: relative; }
+.gnb-link { display: flex; align-items: center; gap: 4px; padding: 0 16px; height: 64px; font-size: 13px; font-weight: 600; color: var(--n6); text-decoration: none; transition: color .2s; white-space: nowrap; }
+.gnb-link:hover, .gnb-link.active { color: var(--p4); }
+.gnb-link.active { border-bottom: 2px solid var(--p4); }
+.gnb-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.gnb-signin { font-size: 13px; font-weight: 600; color: var(--n6); text-decoration: none; }
+.gnb-cta { background: var(--p4); color: #fff; font-size: 12px; font-weight: 700; padding: 8px 18px; border-radius: 8px; text-decoration: none; }
+.gnb-cta:hover { background: var(--p5); }
+
+/* BREADCRUMB */
+.breadcrumb { padding: 14px 80px; font-size: 12px; color: var(--n5); display: flex; gap: 6px; align-items: center; border-bottom: 1px solid var(--n3); background: var(--n1); }
+.breadcrumb a { color: var(--n5); text-decoration: none; }
+.breadcrumb a:hover { color: var(--p4); }
+.breadcrumb .sep { color: var(--n3); }
+.breadcrumb .current { color: var(--p4); font-weight: 600; }
+
+/* HERO */
+.hero { padding: 72px 80px 56px; background: var(--white); position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 540px; height: 540px; background: radial-gradient(circle, rgba(168,0,255,0.06) 0%, transparent 70%); pointer-events: none; }
+.hero-inner { position: relative; max-width: 1280px; margin: 0 auto; }
+.hero-badge { display: inline-flex; align-items: center; gap: 7px; padding: 5px 14px; border-radius: 100px; background: var(--p0); border: 1px solid var(--p1); font-size: 11px; font-weight: 700; color: var(--p4); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 22px; }
+.hero-badge-dot { width: 6px; height: 6px; background: var(--p3); border-radius: 50%; }
+.hero h1 { font-family: var(--font-h); font-size: 52px; font-weight: 800; line-height: 1.05; letter-spacing: -1px; color: var(--n8); margin-bottom: 18px; max-width: 760px; }
+.hero h1 em { font-style: normal; color: var(--p4); }
+.hero-sub { font-size: 17px; color: var(--n6); line-height: 1.65; max-width: 580px; }
+
+/* FILTER + GRID */
+.library { padding: 56px 80px 80px; background: var(--white); }
+.library-inner { max-width: 1280px; margin: 0 auto; }
+
+/* Filter chips */
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 26px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--n3);
+}
+.filter-label {
+  font-family: var(--font-h);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--n5);
+  margin-right: 4px;
+}
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #fff;
+  border: 1.5px solid var(--n3);
+  border-radius: 100px;
+  font-family: var(--font-b);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--n6);
+  cursor: pointer;
+  transition: all .2s;
+}
+.filter-chip:hover {
+  border-color: var(--p2);
+  color: var(--p4);
+}
+.filter-chip.active {
+  background: var(--p4);
+  color: #fff;
+  border-color: var(--p4);
+}
+.filter-chip-count {
+  font-size: 11px;
+  opacity: 0.65;
+  font-weight: 600;
+}
+.filter-chip.active .filter-chip-count { opacity: 0.85; }
+.filter-chip .new-tag {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  margin-left: 2px;
+}
+.filter-chip.active .new-tag { background: rgba(255,255,255,0.25); }
+
+/* Card grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.dl-card {
+  background: #fff;
+  border: 1px solid var(--n3);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: all .25s;
+  display: flex;
+  flex-direction: column;
+}
+.dl-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 36px rgba(139,0,210,0.1);
+  border-color: var(--p1);
+}
+
+.dl-thumb {
+  background: linear-gradient(135deg, var(--n1) 0%, var(--n2) 100%);
+  aspect-ratio: 16/10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  color: var(--n5);
+  position: relative;
+  border-bottom: 1px solid var(--n3);
+}
+.dl-thumb.purple {
+  background: linear-gradient(135deg, var(--p0) 0%, #ecd8ff 100%);
+}
+.dl-thumb.green {
+  background: linear-gradient(135deg, #e6f7eb 0%, #c8edd4 100%);
+}
+.dl-thumb.dark {
+  background: linear-gradient(135deg, var(--n7) 0%, var(--p6) 100%);
+  color: rgba(255,255,255,0.5);
+}
+
+.dl-format-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(21,10,46,0.85);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: 5px 11px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  font-family: var(--font-h);
+  letter-spacing: 1px;
+}
+
+.dl-body {
+  padding: 22px 24px 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dl-category {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-h);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--p4);
+}
+.dl-category.green { color: var(--green); }
+.dl-category.purple { color: var(--p4); }
+
+.dl-title {
+  font-family: var(--font-h);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--n8);
+  line-height: 1.3;
+  letter-spacing: -.2px;
+  flex: 1;
+}
+
+.dl-meta {
+  font-size: 12px;
+  color: var(--n5);
+  font-weight: 500;
+}
+
+.dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 18px;
+  background: var(--p4);
+  color: #fff;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s;
+  margin-top: 4px;
+  align-self: flex-start;
+}
+.dl-btn:hover { background: var(--p5); }
+.dl-btn.video {
+  background: var(--n8);
+}
+.dl-btn.video:hover { background: var(--p4); }
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 56px;
+}
+.load-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 30px;
+  background: #fff;
+  color: var(--n7);
+  border: 1.5px solid var(--n3);
+  border-radius: 12px;
+  font-family: var(--font-h);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .2s;
+}
+.load-more:hover {
+  border-color: var(--p4);
+  color: var(--p4);
+}
+
+/* FOOTER */
+.footer { background: var(--n8); padding: 64px 80px 40px; }
+.footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.footer-logo-mark { width: 28px; height: 28px; background: var(--p4); border-radius: 7px; }
+.footer-logo-text { font-family: var(--font-h); font-size: 17px; font-weight: 800; color: #fff; }
+.footer-desc { font-size: 12px; color: rgba(255,255,255,0.3); line-height: 1.7; }
+.footer-col-title { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 16px; }
+.footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none; margin-bottom: 9px; transition: color .2s; }
+.footer-col a:hover { color: #fff; }
+.footer-bottom { padding-top: 28px; font-size: 11px; color: rgba(255,255,255,0.2); }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <a href="tel:+19726801660">📞 (972) 680-1660</a>
+  <span class="sep">|</span>
+  <a href="mailto:info@aoxco.com">✉ info@aoxco.com</a>
+  <span class="sep">|</span>
+  <span>Mon–Fri 8am–5pm CT</span>
+  <span class="sep">|</span>
+  <a href="/get-started" class="tb-cta">Book a Consult →</a>
+</div>
+
+<!-- GNB -->
+<nav class="gnb">
+  <a href="/" class="gnb-logo">
+    <div class="gnb-logo-mark"></div>
+    <span class="gnb-logo-text">AOX</span>
+  </a>
+  <ul class="gnb-links">
+    <li class="gnb-item"><a href="/solutions" class="gnb-link">Solutions ▾</a></li>
+    <li class="gnb-item"><a href="/solutions/design-services" class="gnb-link">Design Services</a></li>
+    <li class="gnb-item"><a href="/resources" class="gnb-link active">Resources ▾</a></li>
+    <li class="gnb-item"><a href="/about" class="gnb-link">About</a></li>
+  </ul>
+  <div class="gnb-actions">
+    <a href="/signin" class="gnb-signin">Sign In</a>
+    <a href="/get-started" class="gnb-cta">Book a Consult</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="/">Home</a>
+  <span class="sep">›</span>
+  <a href="/resources">Resources</a>
+  <span class="sep">›</span>
+  <span class="current">Downloads</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="hero-badge-dot"></span>Resources</div>
+    <h1>Downloads &amp; <em>Resources.</em></h1>
+    <p class="hero-sub">Marketing materials, case prep guides, and practice growth resources — for your clinic, your team, and your patients.</p>
+  </div>
+</section>
+
+<!-- LIBRARY -->
+<section class="library">
+  <div class="library-inner">
+
+    <!-- Filter chips -->
+    <div class="filter-row">
+      <span class="filter-label">Filter</span>
+      <button class="filter-chip active" data-filter="all">
+        All <span class="filter-chip-count">42</span>
+      </button>
+      <button class="filter-chip" data-filter="how-to-start">
+        How to Start <span class="filter-chip-count">5</span>
+      </button>
+      <button class="filter-chip" data-filter="case-prep">
+        Case Preparation <span class="filter-chip-count">8</span>
+      </button>
+      <button class="filter-chip" data-filter="patient-marketing">
+        Patient Marketing <span class="filter-chip-count">17</span>
+      </button>
+      <button class="filter-chip" data-filter="practice-marketing">
+        Practice Marketing <span class="filter-chip-count">7</span> <span class="new-tag">NEW</span>
+      </button>
+      <button class="filter-chip" data-filter="clinical">
+        Clinical Reference <span class="filter-chip-count">5</span>
+      </button>
+    </div>
+
+    <!-- Card grid -->
+    <div class="card-grid">
+
+      <!-- 1 -->
+      <div class="dl-card">
+        <div class="dl-thumb purple">
+          📄
+          <span class="dl-format-badge">PDF</span>
+        </div>
+        <div class="dl-body">
+          <span class="dl-category purple">Patient Marketing</span>
+          <h3 class="dl-title">All-on-X Treatment Plan Brochure</h3>
+          <span class="dl-meta">3.4 MB · Updated Aug 2025</span>
+          <a href="#" class="dl-btn">↓ Download</a>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="dl-card">
+        <div class="dl-thumb green">
+          📄
+          <span class="dl-format-badge">PDF</span>
+        </div>
+        <div class="dl-body">
+          <span class="dl-category green">Practice Marketing</span>
+          <h3 class="dl-title">How to Talk to Patients About Full-Arch</h3>
+          <span class="dl-meta">2.1 MB · Updated Sep 2025</span>
+          <a href="#" class="dl-btn">↓ Download</a>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="dl-card">
+        <div class="dl-thumb dark">
+          🎬
+          <span class="dl-format-badge">VIDEO</span>
+        </div>
+        <div class="dl-body">
+          <span class="dl-category">Clinical Reference</span>
+          <h3 class="dl-title">CBCT Capture Best Practices</h3>
+          <span class="dl-meta">8 min · Updated Jul 2025</span>
+          <a href="#" class="dl-btn video">▶ Watch Video</a>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="dl-card">
+        <div class="dl-thumb">
+          📋
+          <span class="dl-format-badge">PDF</span>
+        </div>
+        <div class="dl-body">
+          <span class="dl-category">How to Start</span>
+          <h3 class="dl-title">Rx Form (Printable)</h3>
+          <span class="dl-meta">380 KB · Updated Aug 2025</span>
+          <a href="#" class="dl-btn">↓ Download</a>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="dl-card">
+        <div class="dl-thumb green">
+          💬
+          <span class="dl-format-badge">PDF</span>
+        </div>
+        <div class="dl-body">
+          <span class="dl-category green">Practice Marketing</span>
+          <h3 class="dl-title">Patient Consultation Script — Implant Cases</h3>
+          <span class="dl-meta">1.5 MB · Updated Sep 2025</span>
+          <a href="#" class="dl-btn">↓ Download</a>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="dl-card">
+        <div class="dl-thumb green">
+          🖼️
+          <span class="dl-format-badge">ZIP</span>
+        </div>
+        <div class="dl-body">
+          <span class="dl-category green">Practice Marketing</span>
+          <h3 class="dl-title">Social Media Templates — Full-Arch Cases</h3>
+          <span class="dl-meta">12.4 MB · Updated Sep 2025</span>
+          <a href="#" class="dl-btn">↓ Download</a>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="dl-card">
+        <div class="dl-thumb purple">
+          📊
+          <span class="dl-format-badge">PDF</span>
+        </div>
+        <div class="dl-body">
+          <span class="dl-category purple">Patient Marketing</span>
+          <h3 class="dl-title">Implant Crown Comparison Sheet</h3>
+          <span class="dl-meta">1.1 MB · Updated Aug 2025</span>
+          <a href="#" class="dl-btn">↓ Download</a>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="dl-card">
+        <div class="dl-thumb">
+          📦
+          <span class="dl-format-badge">PDF</span>
+        </div>
+        <div class="dl-body">
+          <span class="dl-category">How to Start</span>
+          <h3 class="dl-title">Shipping Label &amp; Address Card</h3>
+          <span class="dl-meta">220 KB · Updated Aug 2025</span>
+          <a href="#" class="dl-btn">↓ Download</a>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="dl-card">
+        <div class="dl-thumb purple">
+          📄
+          <span class="dl-format-badge">PDF</span>
+        </div>
+        <div class="dl-body">
+          <span class="dl-category purple">Patient Marketing</span>
+          <h3 class="dl-title">Denture Care Patient Pamphlet</h3>
+          <span class="dl-meta">900 KB · Updated Jun 2025</span>
+          <a href="#" class="dl-btn">↓ Download</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Load more -->
+    <div class="pagination">
+      <button class="load-more">Load More <span>↓</span></button>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        <div class="footer-logo-mark"></div>
+        <span class="footer-logo-text">AOX</span>
+      </div>
+      <p class="footer-desc">AI-powered full-arch workflow center for U.S. implant clinics. Built for real clinical execution.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Solutions</div>
+      <a href="/solutions/all-on-x">All-on-X</a>
+      <a href="/solutions/more-restorations">More Restorations</a>
+      <a href="/solutions/dentures">Dentures</a>
+      <a href="/solutions/design-services">Design Services</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Resources</div>
+      <a href="/resources/cases">Cases</a>
+      <a href="/resources/how-to-start">How to Start</a>
+      <a href="/resources/education">Education</a>
+      <a href="/resources/downloads">Downloads</a>
+      <a href="/resources/blog">Blog</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">About</div>
+      <a href="/about/what-is-aox">What is AOX</a>
+      <a href="/about/news">News</a>
+      <a href="/about/partnership">Partnership</a>
+      <a href="/about/support">Support</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 AOX. Designed for clinical execution.</div>
+</footer>
+
+<script>
+// Filter chip toggle (visual demo)
+document.querySelectorAll('.filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>

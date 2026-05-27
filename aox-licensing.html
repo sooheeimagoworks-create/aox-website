@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Licensing — AOX</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --p0:#F5E6FF; --p1:#E4C5FF; --p2:#C980FF; --p3:#A800FF;
+  --p4:#8B00D2; --p5:#69009F; --p6:#3D005C;
+  --n1:#F9F7FC; --n2:#F1EEF6; --n3:#E6E0EF;
+  --n5:#8F7FAA; --n6:#5C4D76; --n7:#2D1F47; --n8:#150A2E;
+  --white:#fff;
+  --font-h:'Plus Jakarta Sans',sans-serif;
+  --font-b:'Inter',sans-serif;
+}
+body { font-family: var(--font-b); background: var(--white); color: var(--n8); -webkit-font-smoothing: antialiased; line-height: 1.6; }
+
+/* ────────── TOP BAR ────────── */
+.top-bar { position: sticky; top: 0; z-index: 200; background: var(--n8); height: 36px; display: flex; align-items: center; justify-content: center; gap: 28px; font-size: 12px; color: rgba(255,255,255,0.55); }
+.top-bar a { color: rgba(255,255,255,0.55); text-decoration: none; }
+.top-bar .sep { color: rgba(255,255,255,0.2); }
+.top-bar .tb-cta { background: var(--p4); color: #fff; padding: 3px 12px; border-radius: 5px; font-weight: 600; font-size: 11px; text-decoration: none; }
+.top-bar .tb-cta:hover { background: var(--p3); }
+
+/* ────────── GNB ────────── */
+.gnb { position: sticky; top: 36px; z-index: 100; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--n3); height: 64px; display: flex; align-items: center; padding: 0 80px; }
+.gnb-logo { display: flex; align-items: center; gap: 10px; margin-right: 48px; text-decoration: none; }
+.gnb-logo-mark { width: 30px; height: 30px; background: var(--p4); border-radius: 8px; }
+.gnb-logo-text { font-family: var(--font-h); font-size: 18px; font-weight: 800; color: var(--n8); }
+.gnb-links { display: flex; align-items: center; flex: 1; list-style: none; }
+.gnb-item { position: relative; }
+.gnb-link { display: flex; align-items: center; gap: 4px; padding: 0 16px; height: 64px; font-size: 13px; font-weight: 600; color: var(--n6); text-decoration: none; transition: color .2s; white-space: nowrap; }
+.gnb-link:hover, .gnb-link.active { color: var(--p4); }
+.gnb-link.active { border-bottom: 2px solid var(--p4); }
+.gnb-dropdown { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid var(--n3); border-radius: 12px; padding: 8px; min-width: 240px; box-shadow: 0 8px 32px rgba(139,0,210,0.1); z-index: 200; }
+.gnb-item:hover .gnb-dropdown { display: block; }
+.gnb-dd-item { display: block; padding: 10px 14px; border-radius: 8px; text-decoration: none; font-size: 13px; color: var(--n7); font-weight: 500; transition: background .15s; }
+.gnb-dd-item:hover { background: var(--n1); color: var(--p4); }
+.gnb-dd-item.active { background: var(--p0); color: var(--p4); font-weight: 600; }
+.gnb-dd-item span { display: block; font-size: 11px; color: var(--n5); font-weight: 400; margin-top: 1px; }
+.gnb-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.gnb-signin { font-size: 13px; font-weight: 600; color: var(--n6); text-decoration: none; }
+.gnb-cta { background: var(--p4); color: #fff; font-size: 12px; font-weight: 700; padding: 8px 18px; border-radius: 8px; text-decoration: none; transition: background .2s; }
+.gnb-cta:hover { background: var(--p5); }
+
+/* ────────── BREADCRUMB ────────── */
+.breadcrumb { padding: 14px 80px; font-size: 12px; color: var(--n5); display: flex; gap: 6px; align-items: center; border-bottom: 1px solid var(--n3); background: var(--n1); }
+.breadcrumb a { color: var(--n5); text-decoration: none; }
+.breadcrumb a:hover { color: var(--p4); }
+.breadcrumb .sep { color: var(--n3); }
+.breadcrumb .current { color: var(--p4); font-weight: 600; }
+
+/* ────────── SECTION LABEL ────────── */
+.section-label { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--p4); margin-bottom: 12px; }
+.section-label.light { color: var(--p2); }
+
+/* ════════════════════════════════════════════════════════
+   1. HERO
+   ════════════════════════════════════════════════════════ */
+.page-hero {
+  padding: 96px 80px 104px;
+  background: linear-gradient(180deg, var(--n8) 0%, var(--n7) 100%);
+  text-align: center; position: relative; overflow: hidden;
+}
+.page-hero::before {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 900px; height: 900px;
+  background: radial-gradient(circle, rgba(168,0,255,0.13) 0%, transparent 65%);
+  pointer-events: none;
+}
+.page-hero-inner { max-width: 680px; margin: 0 auto; position: relative; z-index: 2; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 14px; border-radius: 100px;
+  background: rgba(168,0,255,0.2); border: 1px solid rgba(168,0,255,0.4);
+  font-size: 11px; font-weight: 700; color: var(--p2);
+  letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 24px;
+}
+.hero-badge-dot { width: 6px; height: 6px; background: var(--p2); border-radius: 50%; }
+.page-hero h1 {
+  font-family: var(--font-h); font-size: 52px; font-weight: 800;
+  line-height: 1.08; letter-spacing: -1px; color: #fff; margin-bottom: 18px;
+}
+.page-hero h1 em { font-style: normal; color: var(--p2); }
+.page-hero-sub {
+  font-size: 17px; color: rgba(255,255,255,0.5);
+  line-height: 1.6; margin-bottom: 36px;
+}
+.hero-chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.hero-chip {
+  padding: 7px 16px;
+  background: rgba(168,0,255,0.2); border: 1px solid rgba(168,0,255,0.4);
+  border-radius: 100px; font-size: 12px; font-weight: 700; color: var(--p2);
+}
+
+/* ════════════════════════════════════════════════════════
+   2. WHAT'S AVAILABLE — white, 3 license track cards
+   ════════════════════════════════════════════════════════ */
+.tracks-section { padding: 96px 80px; background: var(--white); }
+.tracks-inner { max-width: 1000px; margin: 0 auto; }
+.tracks-intro { max-width: 520px; margin-bottom: 52px; }
+.tracks-intro h2 {
+  font-family: var(--font-h); font-size: 40px; font-weight: 800;
+  color: var(--n8); letter-spacing: -.5px; line-height: 1.1; margin-bottom: 12px;
+}
+.tracks-intro h2 em { font-style: normal; color: var(--p4); }
+.tracks-intro-sub { font-size: 15px; color: var(--n6); line-height: 1.6; }
+.tracks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.track-card {
+  padding: 36px 30px; border-radius: 22px;
+  border: 1.5px solid var(--p1); background: var(--p0);
+  display: flex; flex-direction: column; transition: all .22s;
+}
+.track-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 40px rgba(139,0,210,0.12);
+  border-color: var(--p2);
+}
+.track-card-num {
+  font-family: var(--font-h); font-size: 11px; font-weight: 800;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--p4); margin-bottom: 16px;
+}
+.track-card-title {
+  font-family: var(--font-h); font-size: 19px; font-weight: 800;
+  color: var(--p5); margin-bottom: 12px; line-height: 1.2;
+}
+.track-card-desc { font-size: 13px; color: var(--p5); line-height: 1.65; opacity: .85; flex: 1; }
+.track-card-items {
+  list-style: none; margin-top: 18px;
+  display: flex; flex-direction: column; gap: 7px;
+  padding-top: 18px; border-top: 1px solid var(--p1);
+}
+.track-card-items li {
+  font-size: 12px; color: var(--p4);
+  padding-left: 14px; position: relative; line-height: 1.4;
+}
+.track-card-items li::before { content: '·'; position: absolute; left: 0; font-size: 18px; line-height: 1.1; color: var(--p3); }
+
+/* ════════════════════════════════════════════════════════
+   3. TERRITORIAL LICENSING — dark, dot world map
+   ════════════════════════════════════════════════════════ */
+.territory-section {
+  padding: 100px 80px;
+  background: linear-gradient(180deg, var(--n8) 0%, var(--n7) 100%);
+  position: relative; overflow: hidden;
+}
+.territory-inner {
+  max-width: 1120px; margin: 0 auto;
+  display: grid; grid-template-columns: 400px 1fr;
+  gap: 80px; align-items: center;
+  position: relative; z-index: 2;
+}
+.territory-content h2 {
+  font-family: var(--font-h); font-size: 38px; font-weight: 800;
+  color: #fff; letter-spacing: -.5px; line-height: 1.1; margin-bottom: 20px;
+}
+.territory-content h2 em { font-style: normal; color: var(--p2); }
+.territory-desc {
+  font-size: 15px; color: rgba(255,255,255,0.52);
+  line-height: 1.8; margin-bottom: 32px;
+}
+.territory-points { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.territory-points li {
+  font-size: 13px; color: rgba(255,255,255,0.55);
+  display: flex; align-items: flex-start; gap: 10px; line-height: 1.5;
+}
+.territory-points li::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--p3); flex-shrink: 0; margin-top: 5px;
+}
+
+/* World map SVG */
+.territory-map-wrap { position: relative; }
+.world-map-svg { width: 100%; height: auto; display: block; }
+
+/* Pin pulse animation */
+@keyframes map-ping {
+  0%   { opacity: 0.7; transform: scale(1); }
+  100% { opacity: 0;   transform: scale(2.4); }
+}
+.pin-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: map-ping 2.8s ease-out infinite;
+}
+.pin-ring-2 { animation-delay: 0.7s; }
+.pin-ring-3 { animation-delay: 1.4s; }
+.pin-ring-4 { animation-delay: 2.1s; }
+
+/* ════════════════════════════════════════════════════════
+   4. INQUIRY FORM
+   ════════════════════════════════════════════════════════ */
+.form-section { padding: 96px 80px; background: var(--n1); }
+.form-section-inner { max-width: 720px; margin: 0 auto; }
+.form-section-intro { text-align: center; margin-bottom: 40px; }
+.form-section-intro h2 {
+  font-family: var(--font-h); font-size: 36px; font-weight: 800;
+  color: var(--n8); letter-spacing: -.4px; line-height: 1.1; margin-bottom: 10px;
+}
+.form-section-intro-sub { font-size: 15px; color: var(--n6); }
+.form-card {
+  background: var(--white); border: 1px solid var(--n3);
+  border-radius: 24px; padding: 48px 52px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.05);
+}
+.form-block-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--p4); margin-bottom: 16px;
+}
+.form-group { margin-bottom: 16px; }
+.form-label { font-size: 12px; font-weight: 600; color: var(--n7); margin-bottom: 6px; display: block; }
+.form-label .optional { font-weight: 400; color: var(--n5); }
+.form-input, .form-select, .form-textarea {
+  width: 100%; padding: 11px 14px;
+  border: 1.5px solid var(--n3); border-radius: 10px;
+  font-family: var(--font-b); font-size: 13px; color: var(--n8);
+  background: var(--white); outline: none;
+  transition: border-color .2s, box-shadow .2s; appearance: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--p4); box-shadow: 0 0 0 3px rgba(139,0,210,0.1);
+}
+.form-textarea { resize: vertical; min-height: 88px; line-height: 1.55; }
+.form-select { background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%238F7FAA' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-divider { border: none; border-top: 1px solid var(--n3); margin: 28px 0; }
+.submit-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 30px; background: var(--p3); color: #fff; border: none;
+  border-radius: 12px; cursor: pointer;
+  font-family: var(--font-h); font-size: 14px; font-weight: 800;
+  box-shadow: 0 8px 22px rgba(168,0,255,0.3); transition: background .2s;
+}
+.submit-btn:hover { background: var(--p4); }
+.form-submit-note { font-size: 11px; color: var(--n5); margin-top: 10px; }
+
+/* ════════════════════════════════════════════════════════
+   5. DIRECT CONTACT
+   ════════════════════════════════════════════════════════ */
+.contact-section { padding: 80px 80px; background: var(--white); }
+.contact-intro { text-align: center; margin-bottom: 32px; }
+.contact-intro h2 {
+  font-family: var(--font-h); font-size: 28px; font-weight: 800;
+  color: var(--n8); letter-spacing: -.3px; margin-bottom: 8px;
+}
+.contact-intro p { font-size: 14px; color: var(--n6); }
+.contact-simple {
+  max-width: 780px; margin: 0 auto;
+  background: var(--n1); border: 1px solid var(--n3);
+  border-radius: 22px; padding: 36px 44px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+}
+.contact-cell { text-align: center; padding: 0 24px; border-right: 1px solid var(--n3); }
+.contact-cell:last-child { border-right: none; }
+.contact-cell-icon { font-size: 22px; margin-bottom: 12px; display: block; }
+.contact-cell-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--p4); margin-bottom: 8px;
+}
+.contact-cell-value {
+  font-family: var(--font-h); font-size: 15px; font-weight: 700;
+  color: var(--n8); text-decoration: none; display: block; line-height: 1.35;
+}
+a.contact-cell-value:hover { color: var(--p4); }
+.contact-cell-sub { font-size: 11px; color: var(--n5); margin-top: 5px; }
+
+/* ════════════════════════════════════════════════════════
+   6. CTA
+   ════════════════════════════════════════════════════════ */
+.cta-section { padding: 80px 80px; background: var(--n1); }
+.cta-card {
+  background: var(--n8); border-radius: 22px; padding: 56px 64px;
+  display: grid; grid-template-columns: 1.4fr 1fr;
+  gap: 40px; align-items: center;
+  max-width: 1280px; margin: 0 auto;
+  position: relative; overflow: hidden;
+}
+.cta-card::before {
+  content: ''; position: absolute; top: -120px; right: -80px;
+  width: 480px; height: 480px;
+  background: radial-gradient(circle, rgba(168,0,255,0.24) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cta-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--p2); margin-bottom: 14px; position: relative; }
+.cta-card h2 {
+  font-family: var(--font-h); font-size: 32px; font-weight: 800;
+  color: #fff; line-height: 1.15; letter-spacing: -.4px; margin-bottom: 12px; position: relative;
+}
+.cta-card-sub { font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.65; position: relative; }
+.cta-actions { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; position: relative; }
+.cta-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 15px 28px; background: var(--p3); color: #fff;
+  border-radius: 12px; font-size: 14px; font-weight: 800;
+  font-family: var(--font-h); text-decoration: none;
+  box-shadow: 0 8px 22px rgba(168,0,255,0.35); transition: background .2s; white-space: nowrap;
+}
+.cta-primary:hover { background: var(--p4); }
+.cta-secondary {
+  font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.6);
+  text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding-bottom: 2px; transition: all .15s;
+}
+.cta-secondary:hover { color: #fff; border-bottom-color: #fff; }
+
+/* ────────── FOOTER ────────── */
+.footer { background: var(--n8); padding: 64px 80px 40px; }
+.footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.footer-logo-mark { width: 28px; height: 28px; background: var(--p4); border-radius: 7px; }
+.footer-logo-text { font-family: var(--font-h); font-size: 17px; font-weight: 800; color: #fff; }
+.footer-desc { font-size: 12px; color: rgba(255,255,255,0.3); line-height: 1.7; }
+.footer-col-title { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 16px; }
+.footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none; margin-bottom: 9px; transition: color .2s; }
+.footer-col a:hover { color: #fff; }
+.footer-bottom { padding-top: 28px; font-size: 11px; color: rgba(255,255,255,0.2); }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <a href="tel:+19726801660">📞 (972) 680-1660</a>
+  <span class="sep">|</span>
+  <a href="mailto:info@aoxco.com">✉ info@aoxco.com</a>
+  <span class="sep">|</span>
+  <span>Mon–Fri 8am–5pm CT</span>
+  <span class="sep">|</span>
+  <a href="/get-started" class="tb-cta">Book a Consult →</a>
+</div>
+
+<!-- GNB -->
+<nav class="gnb">
+  <a href="/" class="gnb-logo">
+    <div class="gnb-logo-mark"></div>
+    <span class="gnb-logo-text">AOX</span>
+  </a>
+  <ul class="gnb-links">
+    <li class="gnb-item">
+      <a href="/solutions" class="gnb-link">Solutions
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="#5C4D76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="gnb-dropdown">
+        <a href="/solutions/all-on-x" class="gnb-dd-item">All-on-X <span>AOX 0–6 full-arch system</span></a>
+        <a href="/solutions/more-restorations" class="gnb-dd-item">More Restorations <span>Crowns, abutments &amp; veneers</span></a>
+        <a href="/solutions/dentures" class="gnb-dd-item">Dentures <span>Full, partial &amp; flexible</span></a>
+      </div>
+    </li>
+    <li class="gnb-item"><a href="/solutions/design-services" class="gnb-link">Design Services</a></li>
+    <li class="gnb-item">
+      <a href="/resources" class="gnb-link">Resources
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="#5C4D76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="gnb-dropdown">
+        <a href="/resources/cases" class="gnb-dd-item">Cases</a>
+        <a href="/resources/how-to-start" class="gnb-dd-item">How to Start</a>
+        <a href="/resources/education" class="gnb-dd-item">Education</a>
+        <a href="/resources/blog" class="gnb-dd-item">Blog</a>
+      </div>
+    </li>
+    <li class="gnb-item">
+      <a href="/about" class="gnb-link active">About
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="#5C4D76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="gnb-dropdown">
+        <a href="/about/what-is-aox" class="gnb-dd-item">What is AOX <span>Brand &amp; story</span></a>
+        <a href="/about/news" class="gnb-dd-item">News <span>Announcements &amp; press</span></a>
+        <a href="/about/technology-partners" class="gnb-dd-item">Technology Partners <span>Scanner, device &amp; software bundling</span></a>
+        <a href="/about/licensing" class="gnb-dd-item active">Licensing <span>Workflow &amp; territory licensing</span></a>
+        <a href="/about/support" class="gnb-dd-item">Support <span>Get help with your cases</span></a>
+      </div>
+    </li>
+  </ul>
+  <div class="gnb-actions">
+    <a href="/signin" class="gnb-signin">Sign In</a>
+    <a href="/get-started" class="gnb-cta">Book a Consult</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="/">Home</a>
+  <span class="sep">›</span>
+  <a href="/about">About</a>
+  <span class="sep">›</span>
+  <span class="current">Licensing</span>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════
+     1. HERO
+     ════════════════════════════════════════════════════════ -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Licensing
+    </div>
+    <h1>Bring the AOX workflow<br>to <em>your region.</em></h1>
+    <p class="page-hero-sub">License AOX's design methodology, workflow protocols, or clinical training programs to operate in a territory where AOX doesn't currently have a presence.</p>
+    <div class="hero-chips">
+      <span class="hero-chip">Workflow licensing</span>
+      <span class="hero-chip">Design libraries</span>
+      <span class="hero-chip">Territory rights</span>
+      <span class="hero-chip">Training programs</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     2. WHAT'S AVAILABLE TO LICENSE
+     TODO: 실제 라이센싱 가능 항목 확인 필요 (대표/본사)
+     ════════════════════════════════════════════════════════ -->
+<section class="tracks-section">
+  <div class="tracks-inner">
+    <div class="tracks-intro">
+      <div class="section-label">What's Available</div>
+      <h2>Three things you can <em>license.</em></h2>
+      <p class="tracks-intro-sub">Licensing scope, exclusivity, and territory rights are determined case by case. The items below reflect what has been made available in the past.</p>
+    </div>
+    <div class="tracks-grid">
+      <div class="track-card">
+        <div class="track-card-num">Track 01</div>
+        <div class="track-card-title">Design libraries</div>
+        <p class="track-card-desc">Full-arch STL templates and case libraries developed and refined through AOX's production workflow.</p>
+        <ul class="track-card-items">
+          <li>Full-arch STL templates</li>
+          <li>Case-specific design files</li>
+          <li>Scanbody + component libraries</li>
+        </ul>
+      </div>
+      <div class="track-card">
+        <div class="track-card-num">Track 02</div>
+        <div class="track-card-title">Workflow IP</div>
+        <p class="track-card-desc">The protocols and processes behind AOX's full-arch workflow — from scan intake to QC to delivery.</p>
+        <ul class="track-card-items">
+          <li>All-on-X case protocol</li>
+          <li>Archive workflow methodology</li>
+          <li>QC and review standards</li>
+        </ul>
+      </div>
+      <div class="track-card">
+        <div class="track-card-num">Track 03</div>
+        <div class="track-card-title">Training & education</div>
+        <p class="track-card-desc">AOX's clinical and technical training curriculum, developed for hands-on instruction and team onboarding.</p>
+        <ul class="track-card-items">
+          <li>Seminar curriculum</li>
+          <li>Technician training program</li>
+          <li>Clinical workflow certification</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     3. TERRITORIAL LICENSING — dark, dot world map
+     ════════════════════════════════════════════════════════ -->
+<section class="territory-section">
+  <div class="territory-inner">
+
+    <!-- Left: text -->
+    <div class="territory-content">
+      <div class="section-label light">Territorial Licensing</div>
+      <h2>Open a center<br>in <em>your region.</em></h2>
+      <p class="territory-desc">Territorial licensing lets you operate a full-arch center using AOX's proven workflow in a market where AOX doesn't currently have a presence. You run the operation under your own brand — AOX's methodology, protocols, and training are behind it.</p>
+      <ul class="territory-points">
+        <li>Operate in your territory using AOX's full-arch methodology</li>
+        <li>Licensing scope and exclusivity structured case by case</li>
+        <li>Training and onboarding included in the arrangement</li>
+        <li>Ongoing support from the AOX team</li>
+      </ul>
+    </div>
+
+    <!-- Right: dot world map SVG -->
+    <div class="territory-map-wrap">
+      <svg class="world-map-svg" viewBox="0 0 900 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <!-- Hex-offset dot pattern -->
+          <pattern id="dot-grid" x="0" y="0" width="11" height="11" patternUnits="userSpaceOnUse">
+            <circle cx="5" cy="5" r="2.1" fill="rgba(168,0,255,0.48)"/>
+          </pattern>
+          <!-- Slightly brighter dots for highlighted regions -->
+          <pattern id="dot-grid-hi" x="0" y="0" width="11" height="11" patternUnits="userSpaceOnUse">
+            <circle cx="5" cy="5" r="2.1" fill="rgba(201,128,255,0.65)"/>
+          </pattern>
+        </defs>
+
+        <!-- ── NORTH AMERICA ── -->
+        <path d="M 42,70 L 130,52 L 248,48 L 318,88 L 328,112
+                 L 285,120 L 252,162 L 238,192 L 248,212
+                 L 192,182 L 172,166 L 142,134 L 142,104
+                 L 80,92 Z"
+              fill="url(#dot-grid)"/>
+
+        <!-- Greenland -->
+        <path d="M 312,46 L 362,36 L 402,46 L 412,64
+                 L 388,84 L 356,88 L 328,80 Z"
+              fill="url(#dot-grid)"/>
+
+        <!-- ── SOUTH AMERICA ── -->
+        <path d="M 248,212 L 275,204 L 312,208 L 364,234
+                 L 362,280 L 346,298 L 308,316 L 290,344
+                 L 278,392 L 260,394 L 256,352 L 246,288
+                 L 244,254 Z"
+              fill="url(#dot-grid)"/>
+
+        <!-- ── EUROPE (part of Eurasia) ── -->
+        <path d="M 428,140 L 438,112 L 450,100 L 456,88
+                 L 464,80 L 478,64 L 484,52 L 512,50
+                 L 542,52 L 548,74 L 548,104 L 548,124
+                 L 530,134 L 506,144 L 490,150 L 478,158
+                 L 468,152 L 455,134 L 442,124 Z"
+              fill="url(#dot-grid)"/>
+
+        <!-- UK (small island) -->
+        <path d="M 440,90 L 448,84 L 456,92 L 452,102 L 442,102 Z"
+              fill="url(#dot-grid)"/>
+
+        <!-- ── AFRICA ── -->
+        <path d="M 468,154 L 510,150 L 554,158 L 600,174
+                 L 634,204 L 648,244 L 648,282 L 636,316
+                 L 606,346 L 574,368 L 544,374 L 512,368
+                 L 482,344 L 462,310 L 454,274 L 456,236
+                 L 462,204 L 466,174 Z"
+              fill="url(#dot-grid)"/>
+
+        <!-- ── ASIA (main body) ── -->
+        <path d="M 540,52 L 602,48 L 670,46 L 758,46 L 856,50
+                 L 904,58 L 892,80 L 888,104 L 860,126 L 832,138
+                 L 800,142 L 774,156 L 758,178 L 738,198 L 716,216
+                 L 692,220 L 664,210 L 640,212 L 622,196
+                 L 604,174 L 600,152 L 598,140 L 560,138
+                 L 548,124 L 548,104 L 548,74 L 542,52 Z"
+              fill="url(#dot-grid)"/>
+
+        <!-- India peninsula -->
+        <path d="M 640,212 L 662,220 L 676,244 L 670,270
+                 L 650,270 L 630,248 L 618,222 L 622,196 Z"
+              fill="url(#dot-grid)"/>
+
+        <!-- Japan -->
+        <path d="M 800,118 L 812,110 L 822,122 L 816,138
+                 L 800,142 Z"
+              fill="url(#dot-grid)"/>
+
+        <!-- Korea peninsula -->
+        <path d="M 790,140 L 800,132 L 808,142 L 802,158 L 790,158 Z"
+              fill="url(#dot-grid)"/>
+
+        <!-- SE Asia / Indochina -->
+        <path d="M 738,198 L 762,196 L 778,208 L 780,228
+                 L 768,238 L 752,230 L 738,218 Z"
+              fill="url(#dot-grid)"/>
+
+        <!-- ── AUSTRALIA ── -->
+        <path d="M 750,275 L 796,262 L 844,268 L 892,282
+                 L 906,312 L 902,348 L 876,368 L 840,374
+                 L 804,360 L 772,334 L 750,306 Z"
+              fill="url(#dot-grid)"/>
+
+        <!-- New Zealand -->
+        <path d="M 870,352 L 882,342 L 894,354 L 888,366 L 872,364 Z"
+              fill="url(#dot-grid)"/>
+
+
+        <!-- ══════════════════════════════════
+             LOCATION PINS — key regions
+             ══════════════════════════════════ -->
+
+        <!-- Pin 1: North America (central USA) -->
+        <g>
+          <circle class="pin-ring" cx="222" cy="138" r="10" fill="none" stroke="#C980FF" stroke-width="1.5"/>
+          <circle cx="222" cy="138" r="7" fill="#A800FF"/>
+          <circle cx="222" cy="138" r="2.8" fill="rgba(255,255,255,0.9)"/>
+        </g>
+
+        <!-- Pin 2: Europe (central Europe) -->
+        <g>
+          <circle class="pin-ring pin-ring-2" cx="492" cy="112" r="10" fill="none" stroke="#C980FF" stroke-width="1.5"/>
+          <circle cx="492" cy="112" r="7" fill="#A800FF"/>
+          <circle cx="492" cy="112" r="2.8" fill="rgba(255,255,255,0.9)"/>
+        </g>
+
+        <!-- Pin 3: East Asia (Korea/Japan area) -->
+        <g>
+          <circle class="pin-ring pin-ring-3" cx="796" cy="140" r="10" fill="none" stroke="#C980FF" stroke-width="1.5"/>
+          <circle cx="796" cy="140" r="7" fill="#A800FF"/>
+          <circle cx="796" cy="140" r="2.8" fill="rgba(255,255,255,0.9)"/>
+        </g>
+
+        <!-- Pin 4: Southeast Asia -->
+        <g>
+          <circle class="pin-ring pin-ring-4" cx="700" cy="210" r="10" fill="none" stroke="#C980FF" stroke-width="1.5"/>
+          <circle cx="700" cy="210" r="7" fill="#A800FF"/>
+          <circle cx="700" cy="210" r="2.8" fill="rgba(255,255,255,0.9)"/>
+        </g>
+
+      </svg>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     4. INQUIRY FORM
+     ════════════════════════════════════════════════════════ -->
+<section class="form-section" id="inquiry">
+  <div class="form-section-inner">
+    <div class="form-section-intro">
+      <div class="section-label" style="text-align:center">Licensing Inquiry</div>
+      <h2>Tell us what you have in mind.</h2>
+      <p class="form-section-intro-sub">We'll review your inquiry and follow up within 2 business days.</p>
+    </div>
+
+    <div class="form-card">
+      <div class="form-block-label">01 — Your organization</div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Organization name</label>
+          <input type="text" class="form-input" placeholder="Organization name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Website <span class="optional">(optional)</span></label>
+          <input type="url" class="form-input" placeholder="organization.com">
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Organization type</label>
+          <select class="form-select">
+            <option value="" disabled selected>Select type</option>
+            <option>Dental laboratory</option>
+            <option>DSO / group practice</option>
+            <option>Dental school / academic institution</option>
+            <option>Independent investor</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Country / region</label>
+          <input type="text" class="form-input" placeholder="e.g., South Korea · Southeast Asia">
+        </div>
+      </div>
+
+      <hr class="form-divider">
+
+      <div class="form-block-label">02 — Licensing interest</div>
+      <div class="form-group">
+        <label class="form-label">Which track(s) are you interested in?</label>
+        <select class="form-select">
+          <option value="" disabled selected>Select licensing track</option>
+          <option>Design libraries (STL templates)</option>
+          <option>Workflow IP / All-on-X protocol</option>
+          <option>Training & education curriculum</option>
+          <option>Multiple / full package</option>
+          <option>Not sure yet — want to discuss</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Intended use and scope</label>
+        <textarea class="form-textarea" placeholder="Describe what you plan to do with the licensed content — territory, scale, how it fits into your organization."></textarea>
+      </div>
+
+      <hr class="form-divider">
+
+      <div class="form-block-label">03 — Who you are</div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Full name</label>
+          <input type="text" class="form-input" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Role / title</label>
+          <input type="text" class="form-input" placeholder="e.g., Director, Managing Partner">
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Work email</label>
+          <input type="email" class="form-input" placeholder="you@organization.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone <span class="optional">(optional)</span></label>
+          <input type="tel" class="form-input" placeholder="+1 (___) ___-____">
+        </div>
+      </div>
+
+      <hr class="form-divider">
+
+      <button type="submit" class="submit-btn">Send licensing inquiry →</button>
+      <p class="form-submit-note">By submitting, you agree to our Privacy Policy. We respond within 2 business days.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     5. DIRECT CONTACT
+     TODO: B2B 전용 이메일 alias 확인 필요
+     ════════════════════════════════════════════════════════ -->
+<section class="contact-section">
+  <div class="contact-intro">
+    <div class="section-label" style="text-align:center">Direct Contact</div>
+    <h2>Prefer to reach out directly?</h2>
+    <p>Our team is happy to discuss before you fill out the form.</p>
+  </div>
+  <div class="contact-simple">
+    <div class="contact-cell">
+      <span class="contact-cell-icon">✉️</span>
+      <div class="contact-cell-label">Email</div>
+      <a href="mailto:partners@aoxco.com" class="contact-cell-value">partners@aoxco.com</a>
+      <div class="contact-cell-sub">Partnerships team</div>
+    </div>
+    <div class="contact-cell">
+      <span class="contact-cell-icon">📞</span>
+      <div class="contact-cell-label">Call</div>
+      <a href="tel:+19726801660" class="contact-cell-value">(972) 680-1660</a>
+      <div class="contact-cell-sub">By appointment</div>
+    </div>
+    <div class="contact-cell">
+      <span class="contact-cell-icon">🔗</span>
+      <div class="contact-cell-label">LinkedIn</div>
+      <a href="https://linkedin.com/company/aox-lab" class="contact-cell-value" target="_blank" rel="noopener">/company/aox-lab</a>
+      <div class="contact-cell-sub">Connect with our team</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     6. CTA
+     ════════════════════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="cta-card">
+    <div>
+      <div class="cta-eyebrow">Start the Conversation</div>
+      <h2>Interested in bringing AOX to your region?</h2>
+      <p class="cta-card-sub">Licensing terms are discussed case by case. Submit an inquiry and we'll reach out within 2 business days.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="#inquiry" class="cta-primary">Submit a licensing inquiry →</a>
+      <a href="/about/what-is-aox" class="cta-secondary">Learn about AOX →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        <div class="footer-logo-mark"></div>
+        <span class="footer-logo-text">AOX</span>
+      </div>
+      <p class="footer-desc">AI-powered full-arch workflow center for U.S. implant clinics. Built for real clinical execution.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Solutions</div>
+      <a href="/solutions/all-on-x">All-on-X</a>
+      <a href="/solutions/more-restorations">More Restorations</a>
+      <a href="/solutions/dentures">Dentures</a>
+      <a href="/solutions/design-services">Design Services</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Resources</div>
+      <a href="/resources/cases">Cases</a>
+      <a href="/resources/how-to-start">How to Start</a>
+      <a href="/resources/education">Education</a>
+      <a href="/resources/blog">Blog</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">About</div>
+      <a href="/about/what-is-aox">What is AOX</a>
+      <a href="/about/news">News</a>
+      <a href="/about/technology-partners">Technology Partners</a>
+      <a href="/about/licensing">Licensing</a>
+      <a href="/about/support">Support</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 AOX. Designed for clinical execution.</div>
+</footer>
+
+</body>
+</html>

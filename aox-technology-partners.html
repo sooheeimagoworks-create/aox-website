@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technology Partners — AOX</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --p0:#F5E6FF; --p1:#E4C5FF; --p2:#C980FF; --p3:#A800FF;
+  --p4:#8B00D2; --p5:#69009F; --p6:#3D005C;
+  --n1:#F9F7FC; --n2:#F1EEF6; --n3:#E6E0EF;
+  --n5:#8F7FAA; --n6:#5C4D76; --n7:#2D1F47; --n8:#150A2E;
+  --white:#fff;
+  --font-h:'Plus Jakarta Sans',sans-serif;
+  --font-b:'Inter',sans-serif;
+}
+body { font-family: var(--font-b); background: var(--white); color: var(--n8); -webkit-font-smoothing: antialiased; line-height: 1.6; }
+
+/* ────────── TOP BAR ────────── */
+.top-bar { position: sticky; top: 0; z-index: 200; background: var(--n8); height: 36px; display: flex; align-items: center; justify-content: center; gap: 28px; font-size: 12px; color: rgba(255,255,255,0.55); }
+.top-bar a { color: rgba(255,255,255,0.55); text-decoration: none; }
+.top-bar .sep { color: rgba(255,255,255,0.2); }
+.top-bar .tb-cta { background: var(--p4); color: #fff; padding: 3px 12px; border-radius: 5px; font-weight: 600; font-size: 11px; text-decoration: none; }
+.top-bar .tb-cta:hover { background: var(--p3); }
+
+/* ────────── GNB ────────── */
+.gnb { position: sticky; top: 36px; z-index: 100; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--n3); height: 64px; display: flex; align-items: center; padding: 0 80px; }
+.gnb-logo { display: flex; align-items: center; gap: 10px; margin-right: 48px; text-decoration: none; }
+.gnb-logo-mark { width: 30px; height: 30px; background: var(--p4); border-radius: 8px; }
+.gnb-logo-text { font-family: var(--font-h); font-size: 18px; font-weight: 800; color: var(--n8); }
+.gnb-links { display: flex; align-items: center; flex: 1; list-style: none; }
+.gnb-item { position: relative; }
+.gnb-link { display: flex; align-items: center; gap: 4px; padding: 0 16px; height: 64px; font-size: 13px; font-weight: 600; color: var(--n6); text-decoration: none; transition: color .2s; white-space: nowrap; }
+.gnb-link:hover, .gnb-link.active { color: var(--p4); }
+.gnb-link.active { border-bottom: 2px solid var(--p4); }
+.gnb-dropdown { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid var(--n3); border-radius: 12px; padding: 8px; min-width: 240px; box-shadow: 0 8px 32px rgba(139,0,210,0.1); z-index: 200; }
+.gnb-item:hover .gnb-dropdown { display: block; }
+.gnb-dd-item { display: block; padding: 10px 14px; border-radius: 8px; text-decoration: none; font-size: 13px; color: var(--n7); font-weight: 500; transition: background .15s; }
+.gnb-dd-item:hover { background: var(--n1); color: var(--p4); }
+.gnb-dd-item.active { background: var(--p0); color: var(--p4); font-weight: 600; }
+.gnb-dd-item span { display: block; font-size: 11px; color: var(--n5); font-weight: 400; margin-top: 1px; }
+.gnb-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.gnb-signin { font-size: 13px; font-weight: 600; color: var(--n6); text-decoration: none; }
+.gnb-cta { background: var(--p4); color: #fff; font-size: 12px; font-weight: 700; padding: 8px 18px; border-radius: 8px; text-decoration: none; transition: background .2s; }
+.gnb-cta:hover { background: var(--p5); }
+
+/* ────────── BREADCRUMB ────────── */
+.breadcrumb { padding: 14px 80px; font-size: 12px; color: var(--n5); display: flex; gap: 6px; align-items: center; border-bottom: 1px solid var(--n3); background: var(--n1); }
+.breadcrumb a { color: var(--n5); text-decoration: none; }
+.breadcrumb a:hover { color: var(--p4); }
+.breadcrumb .sep { color: var(--n3); }
+.breadcrumb .current { color: var(--p4); font-weight: 600; }
+
+/* ────────── SECTION LABEL ────────── */
+.section-label { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--p4); margin-bottom: 12px; }
+.section-label.light { color: var(--p2); }
+
+/* ════════════════════════════════════════════════════════
+   1. HERO
+   ════════════════════════════════════════════════════════ */
+.page-hero {
+  padding: 96px 80px 104px;
+  background: linear-gradient(180deg, var(--n8) 0%, var(--n7) 100%);
+  text-align: center; position: relative; overflow: hidden;
+}
+.page-hero::before {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 900px; height: 900px;
+  background: radial-gradient(circle, rgba(168,0,255,0.13) 0%, transparent 65%);
+  pointer-events: none;
+}
+.page-hero-inner { max-width: 680px; margin: 0 auto; position: relative; z-index: 2; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 14px; border-radius: 100px;
+  background: rgba(168,0,255,0.2); border: 1px solid rgba(168,0,255,0.4);
+  font-size: 11px; font-weight: 700; color: var(--p2);
+  letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 24px;
+}
+.hero-badge-dot { width: 6px; height: 6px; background: var(--p2); border-radius: 50%; }
+.page-hero h1 {
+  font-family: var(--font-h); font-size: 52px; font-weight: 800;
+  line-height: 1.08; letter-spacing: -1px; color: #fff; margin-bottom: 18px;
+}
+.page-hero h1 em { font-style: normal; color: var(--p2); }
+.page-hero-sub {
+  font-size: 17px; color: rgba(255,255,255,0.5);
+  line-height: 1.6; margin-bottom: 36px;
+}
+.hero-chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.hero-chip {
+  padding: 7px 16px;
+  background: rgba(168,0,255,0.2); border: 1px solid rgba(168,0,255,0.4);
+  border-radius: 100px; font-size: 12px; font-weight: 700; color: var(--p2);
+}
+
+/* ════════════════════════════════════════════════════════
+   2. WHO THIS IS FOR — large feature blocks, alternating
+   ════════════════════════════════════════════════════════ */
+.feature-section { background: var(--white); padding: 96px 80px; }
+.feature-inner { max-width: 1120px; margin: 0 auto; }
+.feature-intro { max-width: 480px; margin-bottom: 72px; }
+.feature-intro h2 {
+  font-family: var(--font-h); font-size: 40px; font-weight: 800;
+  color: var(--n8); letter-spacing: -.5px; line-height: 1.1; margin-bottom: 12px;
+}
+.feature-intro h2 em { font-style: normal; color: var(--p4); }
+.feature-intro-sub { font-size: 15px; color: var(--n6); line-height: 1.6; }
+
+/* Individual feature block */
+.feature-block {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 72px;
+  align-items: center; padding: 64px 0;
+  border-top: 1px solid var(--n3);
+}
+.feature-block:last-child { border-bottom: 1px solid var(--n3); }
+/* Alternating: odd blocks have image left, even blocks image right */
+.feature-block.flip .feature-img { order: 2; }
+.feature-block.flip .feature-content { order: 1; }
+
+/* Image placeholder */
+.feature-img {
+  aspect-ratio: 4 / 3; border-radius: 20px;
+  background: var(--n2);
+  background-image:
+    linear-gradient(135deg, var(--n2) 25%, transparent 25%),
+    linear-gradient(225deg, var(--n2) 25%, transparent 25%),
+    linear-gradient(45deg,  var(--n2) 25%, transparent 25%),
+    linear-gradient(315deg, var(--n2) 25%, var(--n1) 25%);
+  background-size: 24px 24px;
+  background-position: 12px 0, 12px 0, 0 0, 0 0;
+  border: 1.5px dashed var(--n3);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; position: relative; overflow: hidden;
+}
+.feature-img-icon { font-size: 52px; opacity: .18; }
+.feature-img-label {
+  position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+  background: rgba(255,255,255,0.85); backdrop-filter: blur(8px);
+  border: 1px solid var(--n3); border-radius: 100px;
+  padding: 5px 14px; font-size: 11px; color: var(--n5); white-space: nowrap;
+  font-style: italic;
+}
+
+/* Feature content */
+.feature-tag {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--p4); margin-bottom: 14px;
+}
+.feature-title {
+  font-family: var(--font-h); font-size: 32px; font-weight: 800;
+  color: var(--n8); line-height: 1.1; letter-spacing: -.4px; margin-bottom: 18px;
+}
+.feature-desc {
+  font-size: 15px; color: var(--n6); line-height: 1.7; margin-bottom: 28px;
+}
+.feature-points { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.feature-points li {
+  font-size: 13px; color: var(--n7); line-height: 1.45;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.feature-points li::before {
+  content: '✓'; color: var(--p4); font-weight: 700;
+  flex-shrink: 0; margin-top: 1px; font-size: 13px;
+}
+
+/* ════════════════════════════════════════════════════════
+   3. WHY BUILD WITH AOX — dark, identity + value props
+   ════════════════════════════════════════════════════════ */
+.why-section {
+  padding: 100px 80px;
+  background: linear-gradient(180deg, var(--n8) 0%, var(--n7) 100%);
+  position: relative; overflow: hidden;
+}
+.why-section::before {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1000px; height: 1000px;
+  background: radial-gradient(circle, rgba(168,0,255,0.11) 0%, transparent 60%);
+  pointer-events: none;
+}
+.why-inner {
+  max-width: 1120px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  align-items: start; position: relative; z-index: 2;
+}
+.why-left h2 {
+  font-family: var(--font-h); font-size: 40px; font-weight: 800;
+  color: #fff; letter-spacing: -.5px; line-height: 1.1; margin-bottom: 20px;
+}
+.why-left h2 em { font-style: normal; color: var(--p2); }
+.why-left-body {
+  font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.75;
+  margin-bottom: 32px;
+}
+.why-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.why-chip {
+  padding: 6px 14px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 100px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.55);
+}
+.why-props { display: flex; flex-direction: column; gap: 0; }
+.why-prop {
+  padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: grid; grid-template-columns: 36px 1fr; gap: 16px; align-items: start;
+}
+.why-prop:first-child { padding-top: 0; }
+.why-prop:last-child { border-bottom: none; padding-bottom: 0; }
+.why-prop-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: rgba(168,0,255,0.2); border: 1px solid rgba(168,0,255,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.why-prop-title {
+  font-family: var(--font-h); font-size: 14px; font-weight: 800;
+  color: #fff; margin-bottom: 5px;
+}
+.why-prop-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.55; }
+
+/* ════════════════════════════════════════════════════════
+   4. INQUIRY FORM
+   ════════════════════════════════════════════════════════ */
+.form-section { padding: 96px 80px; background: var(--n1); }
+.form-section-inner { max-width: 720px; margin: 0 auto; }
+.form-section-intro { text-align: center; margin-bottom: 40px; }
+.form-section-intro h2 {
+  font-family: var(--font-h); font-size: 36px; font-weight: 800;
+  color: var(--n8); letter-spacing: -.4px; line-height: 1.1; margin-bottom: 10px;
+}
+.form-section-intro-sub { font-size: 15px; color: var(--n6); }
+.form-card {
+  background: var(--white); border: 1px solid var(--n3);
+  border-radius: 24px; padding: 48px 52px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.05);
+}
+.form-block-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--p4); margin-bottom: 16px;
+}
+.form-group { margin-bottom: 16px; }
+.form-label { font-size: 12px; font-weight: 600; color: var(--n7); margin-bottom: 6px; display: block; }
+.form-label .optional { font-weight: 400; color: var(--n5); }
+.form-input, .form-select, .form-textarea {
+  width: 100%; padding: 11px 14px;
+  border: 1.5px solid var(--n3); border-radius: 10px;
+  font-family: var(--font-b); font-size: 13px; color: var(--n8);
+  background: var(--white); outline: none;
+  transition: border-color .2s, box-shadow .2s; appearance: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--p4); box-shadow: 0 0 0 3px rgba(139,0,210,0.1);
+}
+.form-textarea { resize: vertical; min-height: 88px; line-height: 1.55; }
+.form-select { background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%238F7FAA' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-divider { border: none; border-top: 1px solid var(--n3); margin: 28px 0; }
+.submit-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 30px; background: var(--p3); color: #fff; border: none;
+  border-radius: 12px; cursor: pointer;
+  font-family: var(--font-h); font-size: 14px; font-weight: 800;
+  box-shadow: 0 8px 22px rgba(168,0,255,0.3); transition: background .2s;
+}
+.submit-btn:hover { background: var(--p4); }
+.form-submit-note { font-size: 11px; color: var(--n5); margin-top: 10px; }
+
+/* ════════════════════════════════════════════════════════
+   5. DIRECT CONTACT
+   ════════════════════════════════════════════════════════ */
+.contact-section { padding: 80px 80px; background: var(--white); }
+.contact-intro { text-align: center; margin-bottom: 32px; }
+.contact-intro h2 {
+  font-family: var(--font-h); font-size: 28px; font-weight: 800;
+  color: var(--n8); letter-spacing: -.3px; margin-bottom: 8px;
+}
+.contact-intro p { font-size: 14px; color: var(--n6); }
+.contact-simple {
+  max-width: 780px; margin: 0 auto;
+  background: var(--n1); border: 1px solid var(--n3);
+  border-radius: 22px; padding: 36px 44px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+}
+.contact-cell { text-align: center; padding: 0 24px; border-right: 1px solid var(--n3); }
+.contact-cell:last-child { border-right: none; }
+.contact-cell-icon { font-size: 22px; margin-bottom: 12px; display: block; }
+.contact-cell-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--p4); margin-bottom: 8px;
+}
+.contact-cell-value {
+  font-family: var(--font-h); font-size: 15px; font-weight: 700;
+  color: var(--n8); text-decoration: none; display: block; line-height: 1.35;
+}
+a.contact-cell-value:hover { color: var(--p4); }
+.contact-cell-sub { font-size: 11px; color: var(--n5); margin-top: 5px; }
+
+/* ════════════════════════════════════════════════════════
+   6. CTA
+   ════════════════════════════════════════════════════════ */
+.cta-section { padding: 80px 80px; background: var(--n1); }
+.cta-card {
+  background: var(--n8); border-radius: 22px; padding: 56px 64px;
+  display: grid; grid-template-columns: 1.4fr 1fr;
+  gap: 40px; align-items: center;
+  max-width: 1280px; margin: 0 auto;
+  position: relative; overflow: hidden;
+}
+.cta-card::before {
+  content: ''; position: absolute; top: -120px; right: -80px;
+  width: 480px; height: 480px;
+  background: radial-gradient(circle, rgba(168,0,255,0.24) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cta-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--p2); margin-bottom: 14px; position: relative; }
+.cta-card h2 {
+  font-family: var(--font-h); font-size: 32px; font-weight: 800;
+  color: #fff; line-height: 1.15; letter-spacing: -.4px; margin-bottom: 12px; position: relative;
+}
+.cta-card-sub { font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.65; position: relative; }
+.cta-actions { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; position: relative; }
+.cta-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 15px 28px; background: var(--p3); color: #fff;
+  border-radius: 12px; font-size: 14px; font-weight: 800;
+  font-family: var(--font-h); text-decoration: none;
+  box-shadow: 0 8px 22px rgba(168,0,255,0.35); transition: background .2s; white-space: nowrap;
+}
+.cta-primary:hover { background: var(--p4); }
+.cta-secondary {
+  font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.6);
+  text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding-bottom: 2px; transition: all .15s;
+}
+.cta-secondary:hover { color: #fff; border-bottom-color: #fff; }
+
+/* ────────── FOOTER ────────── */
+.footer { background: var(--n8); padding: 64px 80px 40px; }
+.footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.footer-logo-mark { width: 28px; height: 28px; background: var(--p4); border-radius: 7px; }
+.footer-logo-text { font-family: var(--font-h); font-size: 17px; font-weight: 800; color: #fff; }
+.footer-desc { font-size: 12px; color: rgba(255,255,255,0.3); line-height: 1.7; }
+.footer-col-title { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 16px; }
+.footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none; margin-bottom: 9px; transition: color .2s; }
+.footer-col a:hover { color: #fff; }
+.footer-bottom { padding-top: 28px; font-size: 11px; color: rgba(255,255,255,0.2); }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <a href="tel:+19726801660">📞 (972) 680-1660</a>
+  <span class="sep">|</span>
+  <a href="mailto:info@aoxco.com">✉ info@aoxco.com</a>
+  <span class="sep">|</span>
+  <span>Mon–Fri 8am–5pm CT</span>
+  <span class="sep">|</span>
+  <a href="/get-started" class="tb-cta">Book a Consult →</a>
+</div>
+
+<!-- GNB -->
+<nav class="gnb">
+  <a href="/" class="gnb-logo">
+    <div class="gnb-logo-mark"></div>
+    <span class="gnb-logo-text">AOX</span>
+  </a>
+  <ul class="gnb-links">
+    <li class="gnb-item">
+      <a href="/solutions" class="gnb-link">Solutions
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="#5C4D76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="gnb-dropdown">
+        <a href="/solutions/all-on-x" class="gnb-dd-item">All-on-X <span>AOX 0–6 full-arch system</span></a>
+        <a href="/solutions/more-restorations" class="gnb-dd-item">More Restorations <span>Crowns, abutments &amp; veneers</span></a>
+        <a href="/solutions/dentures" class="gnb-dd-item">Dentures <span>Full, partial &amp; flexible</span></a>
+      </div>
+    </li>
+    <li class="gnb-item"><a href="/solutions/design-services" class="gnb-link">Design Services</a></li>
+    <li class="gnb-item">
+      <a href="/resources" class="gnb-link">Resources
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="#5C4D76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="gnb-dropdown">
+        <a href="/resources/cases" class="gnb-dd-item">Cases</a>
+        <a href="/resources/how-to-start" class="gnb-dd-item">How to Start</a>
+        <a href="/resources/education" class="gnb-dd-item">Education</a>
+        <a href="/resources/blog" class="gnb-dd-item">Blog</a>
+      </div>
+    </li>
+    <li class="gnb-item">
+      <a href="/about" class="gnb-link active">About
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="#5C4D76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="gnb-dropdown">
+        <a href="/about/what-is-aox" class="gnb-dd-item">What is AOX <span>Brand &amp; story</span></a>
+        <a href="/about/news" class="gnb-dd-item">News <span>Announcements &amp; press</span></a>
+        <a href="/about/technology-partners" class="gnb-dd-item active">Technology Partners <span>Scanner, device &amp; software bundling</span></a>
+        <a href="/about/licensing" class="gnb-dd-item">Licensing <span>Workflow &amp; territory licensing</span></a>
+        <a href="/about/support" class="gnb-dd-item">Support <span>Get help with your cases</span></a>
+      </div>
+    </li>
+  </ul>
+  <div class="gnb-actions">
+    <a href="/signin" class="gnb-signin">Sign In</a>
+    <a href="/get-started" class="gnb-cta">Book a Consult</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="/">Home</a>
+  <span class="sep">›</span>
+  <a href="/about">About</a>
+  <span class="sep">›</span>
+  <span class="current">Technology Partners</span>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════
+     1. HERO
+     ════════════════════════════════════════════════════════ -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Technology Partners
+    </div>
+    <h1>Your hardware.<br><em>Our workflow.</em> Complete.</h1>
+    <p class="page-hero-sub">AOX partners with scanner manufacturers and 3D printer companies to offer clinicians a proven, end-to-end full-arch solution — not just a device.</p>
+    <div class="hero-chips">
+      <span class="hero-chip">Scanner manufacturers</span>
+      <span class="hero-chip">3D printer companies</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     2. WHO THIS IS FOR — 2 large feature blocks
+     ════════════════════════════════════════════════════════ -->
+<section class="feature-section">
+  <div class="feature-inner">
+
+    <div class="feature-intro">
+      <div class="section-label">Who This Is For</div>
+      <h2>Two types of<br><em>technology partners.</em></h2>
+      <p class="feature-intro-sub">If your product sits at the scanning or fabrication stage of the full-arch workflow, there's a way to build with AOX.</p>
+    </div>
+
+    <!-- Block 1: Scanner manufacturers (image left) -->
+    <div class="feature-block">
+      <div class="feature-img">
+        <!-- TODO: 스캐너 제품 사진 (가능하면 실사, 또는 파트너 스캐너 사진) -->
+        <div class="feature-img-icon">🔬</div>
+        <div class="feature-img-label">Scanner product photo</div>
+      </div>
+      <div class="feature-content">
+        <div class="feature-tag">Scanner manufacturers</div>
+        <div class="feature-title">Turn your scanner into a complete full-arch workflow.</div>
+        <p class="feature-desc">Your scanner captures the data. AOX takes it from there — design, verification, and final production. Clinicians who use your device can submit directly to AOX and receive a finished restoration, without switching software or learning a new lab relationship.</p>
+        <ul class="feature-points">
+          <li>Works with your existing file output (STL, PLY, DCM)</li>
+          <li>No new software required for the clinic</li>
+          <li>AOX is scanner-agnostic — Medit, 3Shape, iTero, Cerec, and more</li>
+          <li>Your customers get a specialist lab, not a generalist</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Block 2: 3D printer companies (image right, content left) -->
+    <div class="feature-block flip">
+      <div class="feature-img">
+        <!-- TODO: 3D 프린터 제품 사진 (가능하면 실사) -->
+        <div class="feature-img-icon">🖨️</div>
+        <div class="feature-img-label">3D printer product photo</div>
+      </div>
+      <div class="feature-content">
+        <div class="feature-tag">3D printer companies</div>
+        <div class="feature-title">Give your hardware print-ready files that actually fit.</div>
+        <p class="feature-desc">Fabrication hardware is only as good as the design behind it. AOX's full-arch design library and protocols are built to produce files that are optimized for milling and printing — engineered for fit from the first iteration, not through trial and error.</p>
+        <ul class="feature-points">
+          <li>STL and exocad-compatible design files</li>
+          <li>Full-arch protocols validated across case types</li>
+          <li>AOX designs around your material and machine specs</li>
+          <li>Your customers mill with confidence, not guesswork</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     3. WHY BUILD WITH AOX — dark, identity + differentiators
+     ════════════════════════════════════════════════════════ -->
+<section class="why-section">
+  <div class="why-inner">
+
+    <div class="why-left">
+      <div class="section-label light">Why AOX</div>
+      <h2>Built for full-arch.<br><em>Only full-arch.</em></h2>
+      <p class="why-left-body">AOX isn't a general dental lab that also does implant cases. We specialize in full-arch — every process, every person, every tool is oriented around it. When your customers work with AOX, they're working with a team that has done this case type thousands of times.</p>
+      <div class="why-chips">
+        <span class="why-chip">Dallas, TX</span>
+        <span class="why-chip">Digital-first from day one</span>
+        <span class="why-chip">Scanner-agnostic</span>
+        <span class="why-chip">U.S. production</span>
+      </div>
+    </div>
+
+    <div class="why-props">
+      <div class="why-prop">
+        <div class="why-prop-icon">🔁</div>
+        <div>
+          <div class="why-prop-title">Scanner-agnostic by design</div>
+          <p class="why-prop-desc">AOX is compatible with all major IOS brands. Your customers don't need to change how they scan — we work with what they already have.</p>
+        </div>
+      </div>
+      <div class="why-prop">
+        <div class="why-prop-icon">💻</div>
+        <div>
+          <div class="why-prop-title">Digital-first, not retrofitted</div>
+          <p class="why-prop-desc">AOX was built digital from day one. Every workflow step is software-driven — not adapted from an analog process. That means consistent turnaround and repeatable outcomes.</p>
+        </div>
+      </div>
+      <div class="why-prop">
+        <div class="why-prop-icon">🎯</div>
+        <div>
+          <div class="why-prop-title">Specialist depth, not generalist breadth</div>
+          <p class="why-prop-desc">Full-arch is all we do. Your customers aren't sharing queue time with crown-and-bridge volume. Cases get handled by a team that knows this work.</p>
+        </div>
+      </div>
+      <div class="why-prop">
+        <div class="why-prop-icon">🇺🇸</div>
+        <div>
+          <div class="why-prop-title">U.S.-based production and support</div>
+          <p class="why-prop-desc">Designed and produced in Dallas, TX. U.S.-based customer support. No international shipping delays or communication gaps for your domestic customers.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     4. INQUIRY FORM
+     ════════════════════════════════════════════════════════ -->
+<section class="form-section" id="inquiry">
+  <div class="form-section-inner">
+    <div class="form-section-intro">
+      <div class="section-label" style="text-align:center">Partner Inquiry</div>
+      <h2>Tell us about your product.</h2>
+      <p class="form-section-intro-sub">We'll follow up within 2 business days.</p>
+    </div>
+
+    <div class="form-card">
+      <div class="form-block-label">01 — Your company</div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Company name</label>
+          <input type="text" class="form-input" placeholder="Company name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Website</label>
+          <input type="url" class="form-input" placeholder="company.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Product type</label>
+        <select class="form-select">
+          <option value="" disabled selected>Select product category</option>
+          <option>Intraoral scanner</option>
+          <option>3D printer / milling unit</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <hr class="form-divider">
+
+      <div class="form-block-label">02 — The opportunity</div>
+      <div class="form-group">
+        <label class="form-label">What you're proposing</label>
+        <textarea class="form-textarea" placeholder="Describe the partnership or bundling opportunity you have in mind — distribution scope, target market, or anything relevant."></textarea>
+      </div>
+
+      <hr class="form-divider">
+
+      <div class="form-block-label">03 — Who you are</div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Full name</label>
+          <input type="text" class="form-input" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Role / title</label>
+          <input type="text" class="form-input" placeholder="e.g., VP of Business Development">
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Work email</label>
+          <input type="email" class="form-input" placeholder="you@company.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone <span class="optional">(optional)</span></label>
+          <input type="tel" class="form-input" placeholder="+1 (___) ___-____">
+        </div>
+      </div>
+
+      <hr class="form-divider">
+
+      <button type="submit" class="submit-btn">Send inquiry →</button>
+      <p class="form-submit-note">By submitting, you agree to our Privacy Policy. We respond within 2 business days.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     5. DIRECT CONTACT
+     TODO: B2B 전용 이메일 alias 확인 필요
+     ════════════════════════════════════════════════════════ -->
+<section class="contact-section">
+  <div class="contact-intro">
+    <div class="section-label" style="text-align:center">Direct Contact</div>
+    <h2>Prefer to reach out directly?</h2>
+    <p>Our partnerships team is happy to talk before you fill out the form.</p>
+  </div>
+  <div class="contact-simple">
+    <div class="contact-cell">
+      <span class="contact-cell-icon">✉️</span>
+      <div class="contact-cell-label">Email</div>
+      <a href="mailto:partners@aoxco.com" class="contact-cell-value">partners@aoxco.com</a>
+      <div class="contact-cell-sub">Partnerships team</div>
+    </div>
+    <div class="contact-cell">
+      <span class="contact-cell-icon">📞</span>
+      <div class="contact-cell-label">Call</div>
+      <a href="tel:+19726801660" class="contact-cell-value">(972) 680-1660</a>
+      <div class="contact-cell-sub">By appointment</div>
+    </div>
+    <div class="contact-cell">
+      <span class="contact-cell-icon">🔗</span>
+      <div class="contact-cell-label">LinkedIn</div>
+      <a href="https://linkedin.com/company/aox-lab" class="contact-cell-value" target="_blank" rel="noopener">/company/aox-lab</a>
+      <div class="contact-cell-sub">Connect with biz dev</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     6. CTA
+     ════════════════════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="cta-card">
+    <div>
+      <div class="cta-eyebrow">Let's Build Together</div>
+      <h2>Ready to start the conversation?</h2>
+      <p class="cta-card-sub">Tell us about your product and what you have in mind. We'll take it from there.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="#inquiry" class="cta-primary">Send an inquiry →</a>
+      <a href="/about/what-is-aox" class="cta-secondary">Learn about AOX →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        <div class="footer-logo-mark"></div>
+        <span class="footer-logo-text">AOX</span>
+      </div>
+      <p class="footer-desc">AI-powered full-arch workflow center for U.S. implant clinics. Built for real clinical execution.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Solutions</div>
+      <a href="/solutions/all-on-x">All-on-X</a>
+      <a href="/solutions/more-restorations">More Restorations</a>
+      <a href="/solutions/dentures">Dentures</a>
+      <a href="/solutions/design-services">Design Services</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Resources</div>
+      <a href="/resources/cases">Cases</a>
+      <a href="/resources/how-to-start">How to Start</a>
+      <a href="/resources/education">Education</a>
+      <a href="/resources/blog">Blog</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">About</div>
+      <a href="/about/what-is-aox">What is AOX</a>
+      <a href="/about/news">News</a>
+      <a href="/about/technology-partners">Technology Partners</a>
+      <a href="/about/licensing">Licensing</a>
+      <a href="/about/support">Support</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 AOX. Designed for clinical execution.</div>
+</footer>
+
+</body>
+</html>

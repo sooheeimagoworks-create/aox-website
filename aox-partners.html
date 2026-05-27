@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partners — AOX</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --p0:#F5E6FF; --p1:#E4C5FF; --p2:#C980FF; --p3:#A800FF;
+  --p4:#8B00D2; --p5:#69009F; --p6:#3D005C;
+  --n1:#F9F7FC; --n2:#F1EEF6; --n3:#E6E0EF;
+  --n5:#8F7FAA; --n6:#5C4D76; --n7:#2D1F47; --n8:#150A2E;
+  --white:#fff;
+  --font-h:'Plus Jakarta Sans',sans-serif;
+  --font-b:'Inter',sans-serif;
+}
+body { font-family: var(--font-b); background: var(--white); color: var(--n8); -webkit-font-smoothing: antialiased; line-height: 1.6; }
+
+/* ────────── TOP BAR ────────── */
+.top-bar { position: sticky; top: 0; z-index: 200; background: var(--n8); height: 36px; display: flex; align-items: center; justify-content: center; gap: 28px; font-size: 12px; color: rgba(255,255,255,0.55); }
+.top-bar a { color: rgba(255,255,255,0.55); text-decoration: none; }
+.top-bar .sep { color: rgba(255,255,255,0.2); }
+.top-bar .tb-cta { background: var(--p4); color: #fff; padding: 3px 12px; border-radius: 5px; font-weight: 600; font-size: 11px; text-decoration: none; }
+.top-bar .tb-cta:hover { background: var(--p3); }
+
+/* ────────── GNB ────────── */
+.gnb { position: sticky; top: 36px; z-index: 100; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--n3); height: 64px; display: flex; align-items: center; padding: 0 80px; }
+.gnb-logo { display: flex; align-items: center; gap: 10px; margin-right: 48px; text-decoration: none; }
+.gnb-logo-mark { width: 30px; height: 30px; background: var(--p4); border-radius: 8px; }
+.gnb-logo-text { font-family: var(--font-h); font-size: 18px; font-weight: 800; color: var(--n8); }
+.gnb-links { display: flex; align-items: center; flex: 1; list-style: none; }
+.gnb-item { position: relative; }
+.gnb-link { display: flex; align-items: center; gap: 4px; padding: 0 16px; height: 64px; font-size: 13px; font-weight: 600; color: var(--n6); text-decoration: none; transition: color .2s; white-space: nowrap; }
+.gnb-link:hover, .gnb-link.active { color: var(--p4); }
+.gnb-link.active { border-bottom: 2px solid var(--p4); }
+.gnb-dropdown { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid var(--n3); border-radius: 12px; padding: 8px; min-width: 240px; box-shadow: 0 8px 32px rgba(139,0,210,0.1); z-index: 200; }
+.gnb-item:hover .gnb-dropdown { display: block; }
+.gnb-dd-item { display: block; padding: 10px 14px; border-radius: 8px; text-decoration: none; font-size: 13px; color: var(--n7); font-weight: 500; transition: background .15s; }
+.gnb-dd-item:hover { background: var(--n1); color: var(--p4); }
+.gnb-dd-item.active { background: var(--p0); color: var(--p4); font-weight: 600; }
+.gnb-dd-item span { display: block; font-size: 11px; color: var(--n5); font-weight: 400; margin-top: 1px; }
+.gnb-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.gnb-signin { font-size: 13px; font-weight: 600; color: var(--n6); text-decoration: none; }
+.gnb-cta { background: var(--p4); color: #fff; font-size: 12px; font-weight: 700; padding: 8px 18px; border-radius: 8px; text-decoration: none; transition: background .2s; }
+.gnb-cta:hover { background: var(--p5); }
+
+/* ────────── BREADCRUMB ────────── */
+.breadcrumb { padding: 14px 80px; font-size: 12px; color: var(--n5); display: flex; gap: 6px; align-items: center; border-bottom: 1px solid var(--n3); background: var(--n1); }
+.breadcrumb a { color: var(--n5); text-decoration: none; }
+.breadcrumb a:hover { color: var(--p4); }
+.breadcrumb .sep { color: var(--n3); }
+.breadcrumb .current { color: var(--p4); font-weight: 600; }
+
+/* ────────── SECTION LABEL ────────── */
+.section-label { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--p4); margin-bottom: 12px; }
+.section-label.light { color: var(--p2); }
+
+/* ════════════════════════════════════════════════════════
+   1. HERO — dark, centered
+   ════════════════════════════════════════════════════════ */
+.partners-hero {
+  padding: 96px 80px 104px;
+  background: linear-gradient(180deg, var(--n8) 0%, var(--n7) 100%);
+  text-align: center; position: relative; overflow: hidden;
+}
+.partners-hero::before {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 900px; height: 900px;
+  background: radial-gradient(circle, rgba(168,0,255,0.13) 0%, transparent 65%);
+  pointer-events: none;
+}
+.partners-hero-inner { max-width: 680px; margin: 0 auto; position: relative; z-index: 2; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 14px; border-radius: 100px;
+  background: rgba(168,0,255,0.2); border: 1px solid rgba(168,0,255,0.4);
+  font-size: 11px; font-weight: 700; color: var(--p2);
+  letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 24px;
+}
+.hero-badge-dot { width: 6px; height: 6px; background: var(--p2); border-radius: 50%; }
+.partners-hero h1 {
+  font-family: var(--font-h); font-size: 54px; font-weight: 800;
+  line-height: 1.07; letter-spacing: -1px; color: #fff; margin-bottom: 18px;
+}
+.partners-hero h1 em { font-style: normal; color: var(--p2); }
+.partners-hero-sub {
+  font-size: 17px; color: rgba(255,255,255,0.5);
+  line-height: 1.6; margin-bottom: 36px;
+}
+.hero-chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.hero-chip {
+  padding: 7px 16px;
+  background: rgba(168,0,255,0.2); border: 1px solid rgba(168,0,255,0.4);
+  border-radius: 100px; font-size: 12px; font-weight: 700; color: var(--p2);
+}
+
+/* ════════════════════════════════════════════════════════
+   2. TWO TRACKS — white, side-by-side
+   ════════════════════════════════════════════════════════ */
+.tracks-section { padding: 96px 80px; background: var(--white); }
+.tracks-inner { max-width: 1060px; margin: 0 auto; }
+.tracks-intro { max-width: 520px; margin-bottom: 52px; }
+.tracks-intro h2 {
+  font-family: var(--font-h); font-size: 40px; font-weight: 800;
+  color: var(--n8); letter-spacing: -.5px; line-height: 1.1; margin-bottom: 12px;
+}
+.tracks-intro h2 em { font-style: normal; color: var(--p4); }
+.tracks-intro-sub { font-size: 15px; color: var(--n6); line-height: 1.6; }
+.tracks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.track-card {
+  padding: 40px 36px; border-radius: 24px;
+  border: 1.5px solid var(--n3); background: var(--white);
+  display: flex; flex-direction: column;
+  transition: all .22s;
+}
+.track-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 44px rgba(139,0,210,0.1);
+  border-color: var(--p1);
+}
+.track-card-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--n2); border: 1.5px dashed var(--n3); margin-bottom: 20px; display: block; }
+.track-card-title {
+  font-family: var(--font-h); font-size: 22px; font-weight: 800;
+  color: var(--n8); margin-bottom: 14px;
+}
+.track-card-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.track-card-list li {
+  font-size: 14px; color: var(--n6); line-height: 1.4;
+  padding-left: 16px; position: relative;
+}
+.track-card-list li::before { content: '·'; position: absolute; left: 0; color: var(--p3); font-size: 18px; line-height: 1.15; }
+.track-card-desc { font-size: 14px; color: var(--n5); line-height: 1.65; flex: 1; }
+.track-card-cta {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 24px; padding: 11px 22px;
+  background: var(--p0); border: 1.5px solid var(--p1);
+  border-radius: 10px; font-family: var(--font-h);
+  font-size: 13px; font-weight: 800; color: var(--p5);
+  text-decoration: none; align-self: flex-start;
+  transition: all .2s;
+}
+.track-card-cta:hover { background: var(--p1); border-color: var(--p2); color: var(--p5); }
+
+/* ════════════════════════════════════════════════════════
+   3. INTEGRATION SCENARIOS — dark, formula rows
+   ════════════════════════════════════════════════════════ */
+.scenarios-section {
+  padding: 96px 80px;
+  background: linear-gradient(180deg, var(--n8) 0%, var(--n7) 100%);
+  position: relative; overflow: hidden;
+}
+.scenarios-section::before {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1000px; height: 1000px;
+  background: radial-gradient(circle, rgba(168,0,255,0.11) 0%, transparent 60%);
+  pointer-events: none;
+}
+.scenarios-inner { max-width: 1040px; margin: 0 auto; position: relative; z-index: 2; }
+.scenarios-intro { max-width: 540px; margin-bottom: 48px; }
+.scenarios-intro h2 {
+  font-family: var(--font-h); font-size: 38px; font-weight: 800;
+  color: #fff; letter-spacing: -.5px; line-height: 1.1; margin-bottom: 12px;
+}
+.scenarios-intro h2 em { font-style: normal; color: var(--p2); }
+.scenarios-intro-sub { font-size: 15px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+.scenario-row {
+  display: grid; grid-template-columns: 1fr 52px 1fr 52px 1fr;
+  gap: 0; align-items: center;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 18px; padding: 24px 20px;
+  margin-bottom: 16px; transition: border-color .2s;
+}
+.scenario-row:last-child { margin-bottom: 0; }
+.scenario-row:hover { border-color: rgba(168,0,255,0.3); }
+.sc-node {
+  text-align: center; padding: 18px 14px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+}
+.sc-node-label {
+  font-size: 9px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 8px;
+}
+.sc-node-title {
+  font-family: var(--font-h); font-size: 14px; font-weight: 800;
+  color: #fff; margin-bottom: 5px; line-height: 1.25;
+}
+.sc-node-sub { font-size: 11px; color: rgba(255,255,255,0.38); line-height: 1.45; }
+.sc-node.result { background: rgba(61,0,92,0.8); border-color: rgba(168,0,255,0.5); }
+.sc-node.result .sc-node-sub { color: var(--p2); }
+.sc-op {
+  font-family: var(--font-h); font-size: 26px; font-weight: 300;
+  color: var(--p3); text-align: center;
+}
+
+/* ════════════════════════════════════════════════════════
+   4. LICENSING — n1, purple cards
+   ════════════════════════════════════════════════════════ */
+.licensing-section { padding: 80px 80px; background: var(--n1); }
+.licensing-inner { max-width: 960px; margin: 0 auto; }
+.licensing-header { margin-bottom: 36px; }
+.licensing-header h2 {
+  font-family: var(--font-h); font-size: 36px; font-weight: 800;
+  color: var(--n8); letter-spacing: -.4px; line-height: 1.15; margin-bottom: 10px;
+}
+.licensing-header h2 em { font-style: normal; color: var(--p4); }
+.licensing-header-sub { font-size: 15px; color: var(--n6); }
+.lic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.lic-card {
+  padding: 28px 24px; border-radius: 18px;
+  background: var(--p0); border: 1px solid var(--p1);
+  transition: all .2s;
+}
+.lic-card:hover { border-color: var(--p2); box-shadow: 0 8px 24px rgba(139,0,210,0.12); transform: translateY(-2px); }
+.lic-card-title {
+  font-family: var(--font-h); font-size: 15px; font-weight: 800;
+  color: var(--p5); margin-bottom: 8px;
+}
+.lic-card-sub { font-size: 13px; color: var(--p4); line-height: 1.6; }
+
+/* ════════════════════════════════════════════════════════
+   5. DSO REDIRECT BANNER
+   ════════════════════════════════════════════════════════ */
+.redirect-section { padding: 0 80px 64px; background: var(--white); }
+.redirect-banner {
+  max-width: 960px; margin: 0 auto;
+  background: var(--n1); border: 1.5px solid var(--n3);
+  border-radius: 18px; padding: 28px 36px;
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+}
+.redirect-banner-left { display: flex; align-items: center; gap: 18px; }
+.redirect-banner-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--n2); border: 1.5px dashed var(--n3); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.redirect-banner-title {
+  font-family: var(--font-h); font-size: 15px; font-weight: 800;
+  color: var(--n8); margin-bottom: 4px;
+}
+.redirect-banner-sub { font-size: 13px; color: var(--n5); line-height: 1.5; }
+.redirect-banner-cta {
+  display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0;
+  padding: 11px 22px; border-radius: 10px;
+  background: var(--white); border: 1.5px solid var(--n3);
+  font-family: var(--font-h); font-size: 13px; font-weight: 800;
+  color: var(--n7); text-decoration: none; transition: all .2s; white-space: nowrap;
+}
+.redirect-banner-cta:hover { border-color: var(--p2); color: var(--p4); background: var(--p0); }
+
+/* ════════════════════════════════════════════════════════
+   6. EXISTING PARTNERS — n1, optional
+   ════════════════════════════════════════════════════════ */
+.logos-section { padding: 64px 80px; background: var(--n1); border-top: 1px solid var(--n3); }
+.logos-inner { max-width: 960px; margin: 0 auto; text-align: center; }
+.logos-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--n5); margin-bottom: 32px;
+}
+.logo-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.logo-slot {
+  height: 60px; border: 1.5px dashed var(--n3); border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: var(--n5); background: var(--white); font-style: italic;
+}
+
+/* ════════════════════════════════════════════════════════
+   7. DIRECT B2B CONTACT — white
+   ════════════════════════════════════════════════════════ */
+.b2b-contact-section { padding: 80px 80px; background: var(--white); }
+.b2b-contact-intro { text-align: center; margin-bottom: 32px; }
+.b2b-contact-intro h2 {
+  font-family: var(--font-h); font-size: 30px; font-weight: 800;
+  color: var(--n8); letter-spacing: -.3px; margin-bottom: 8px;
+}
+.b2b-contact-intro p { font-size: 14px; color: var(--n6); }
+.contact-simple {
+  max-width: 780px; margin: 0 auto;
+  background: var(--n1); border: 1px solid var(--n3);
+  border-radius: 22px; padding: 36px 44px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+}
+.contact-cell { text-align: center; padding: 0 24px; border-right: 1px solid var(--n3); }
+.contact-cell:last-child { border-right: none; }
+.contact-cell-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--n1); border: 1px solid var(--n3); margin-bottom: 12px; display: flex; align-items: center; justify-content: center; }
+.contact-cell-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--p4); margin-bottom: 8px;
+}
+.contact-cell-value {
+  font-family: var(--font-h); font-size: 15px; font-weight: 700;
+  color: var(--n8); text-decoration: none; display: block; line-height: 1.35;
+}
+a.contact-cell-value:hover { color: var(--p4); }
+.contact-cell-sub { font-size: 11px; color: var(--n5); margin-top: 5px; }
+
+/* ════════════════════════════════════════════════════════
+   8. CTA
+   ════════════════════════════════════════════════════════ */
+.cta-section { padding: 80px 80px; background: var(--n1); }
+.cta-card {
+  background: var(--n8); border-radius: 22px; padding: 56px 64px;
+  display: grid; grid-template-columns: 1.4fr 1fr;
+  gap: 40px; align-items: center;
+  max-width: 1280px; margin: 0 auto;
+  position: relative; overflow: hidden;
+}
+.cta-card::before {
+  content: ''; position: absolute; top: -120px; right: -80px;
+  width: 480px; height: 480px;
+  background: radial-gradient(circle, rgba(168,0,255,0.24) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cta-eyebrow {
+  font-size: 11px; font-weight: 800; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--p2); margin-bottom: 14px; position: relative;
+}
+.cta-card h2 {
+  font-family: var(--font-h); font-size: 32px; font-weight: 800;
+  color: #fff; line-height: 1.15; letter-spacing: -.4px; margin-bottom: 12px; position: relative;
+}
+.cta-card-sub { font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.65; position: relative; }
+.cta-actions { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; position: relative; }
+.cta-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 15px 28px; background: var(--p3); color: #fff;
+  border-radius: 12px; font-size: 14px; font-weight: 800;
+  font-family: var(--font-h); text-decoration: none;
+  box-shadow: 0 8px 22px rgba(168,0,255,0.35);
+  transition: background .2s; white-space: nowrap;
+}
+.cta-primary:hover { background: var(--p4); }
+.cta-secondary {
+  font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.6);
+  text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding-bottom: 2px; transition: all .15s;
+}
+.cta-secondary:hover { color: #fff; border-bottom-color: #fff; }
+
+/* ────────── FOOTER ────────── */
+.footer { background: var(--n8); padding: 64px 80px 40px; }
+.footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.footer-logo-mark { width: 28px; height: 28px; background: var(--p4); border-radius: 7px; }
+.footer-logo-text { font-family: var(--font-h); font-size: 17px; font-weight: 800; color: #fff; }
+.footer-desc { font-size: 12px; color: rgba(255,255,255,0.3); line-height: 1.7; }
+.footer-col-title { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 16px; }
+.footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none; margin-bottom: 9px; transition: color .2s; }
+.footer-col a:hover { color: #fff; }
+.footer-bottom { padding-top: 28px; font-size: 11px; color: rgba(255,255,255,0.2); }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <a href="tel:+19726801660">(972) 680-1660</a>
+  <span class="sep">|</span>
+  <a href="mailto:info@aoxco.com">info@aoxco.com</a>
+  <span class="sep">|</span>
+  <span>Mon–Fri 8am–5pm CT</span>
+  <span class="sep">|</span>
+  <a href="/get-started" class="tb-cta">Book a Consult →</a>
+</div>
+
+<!-- GNB -->
+<nav class="gnb">
+  <a href="/" class="gnb-logo">
+    <div class="gnb-logo-mark"></div>
+    <span class="gnb-logo-text">AOX</span>
+  </a>
+  <ul class="gnb-links">
+    <li class="gnb-item">
+      <a href="/solutions" class="gnb-link">Solutions
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="#5C4D76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="gnb-dropdown">
+        <a href="/solutions/all-on-x" class="gnb-dd-item">All-on-X <span>AOX 0–6 full-arch system</span></a>
+        <a href="/solutions/more-restorations" class="gnb-dd-item">More Restorations <span>Crowns, abutments &amp; veneers</span></a>
+        <a href="/solutions/dentures" class="gnb-dd-item">Dentures <span>Full, partial &amp; flexible</span></a>
+      </div>
+    </li>
+    <li class="gnb-item"><a href="/solutions/design-services" class="gnb-link">Design Services</a></li>
+    <li class="gnb-item">
+      <a href="/resources" class="gnb-link">Resources
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="#5C4D76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="gnb-dropdown">
+        <a href="/resources/cases" class="gnb-dd-item">Cases</a>
+        <a href="/resources/how-to-start" class="gnb-dd-item">How to Start</a>
+        <a href="/resources/education" class="gnb-dd-item">Education</a>
+        <a href="/resources/blog" class="gnb-dd-item">Blog</a>
+      </div>
+    </li>
+    <li class="gnb-item">
+      <a href="/about" class="gnb-link active">About
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="#5C4D76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="gnb-dropdown">
+        <a href="/about/what-is-aox" class="gnb-dd-item">What is AOX <span>Brand &amp; story</span></a>
+        <a href="/about/news" class="gnb-dd-item">News <span>Announcements &amp; press</span></a>
+        <a href="/about/partners" class="gnb-dd-item active">Partners <span>Integration &amp; licensing</span></a>
+        <a href="/about/support" class="gnb-dd-item">Support <span>Get help with your cases</span></a>
+      </div>
+    </li>
+  </ul>
+  <div class="gnb-actions">
+    <a href="/signin" class="gnb-signin">Sign In</a>
+    <a href="/get-started" class="gnb-cta">Book a Consult</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="/">Home</a>
+  <span class="sep">›</span>
+  <a href="/about">About</a>
+  <span class="sep">›</span>
+  <span class="current">Partners</span>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════
+     1. HERO
+     ════════════════════════════════════════════════════════ -->
+<section class="partners-hero">
+  <div class="partners-hero-inner">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      B2B Partnerships
+    </div>
+    <h1>Collaborate with <em>AOX.</em></h1>
+    <p class="partners-hero-sub">For scanner and 3D printer manufacturers and licensing partners looking to build together.</p>
+    <div class="hero-chips">
+      <span class="hero-chip">Integrations</span>
+      <span class="hero-chip">Licensing</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     2. TWO PARTNERSHIP TRACKS
+     ════════════════════════════════════════════════════════ -->
+<section class="tracks-section">
+  <div class="tracks-inner">
+    <div class="tracks-intro">
+      <div class="section-label">Partnership Tracks</div>
+      <h2>Two ways to <em>work with us.</em></h2>
+      <p class="tracks-intro-sub">This page is for manufacturers and licensing partners — not individual practices. If you're a doctor looking to get started, <a href="/resources/how-to-start" style="color:var(--p4)">see How to Start →</a></p>
+    </div>
+
+    <div class="tracks-grid">
+      <!-- Integration -->
+      <div class="track-card">
+        <div class="track-card-icon"><!-- icon --></div>
+        <div class="track-card-title">Integration Partners</div>
+        <ul class="track-card-list">
+          <li>Scanner manufacturers</li>
+          <li>3D printer companies</li>
+          <li>Software / CAD platforms</li>
+        </ul>
+        <p class="track-card-desc">Bundle your hardware with AOX's full-arch design and production. Sell a complete workflow, not just a device. When a clinic buys your scanner, they get AOX as their built-in production partner.</p>
+        <a href="#b2b-contact" class="track-card-cta">Get in touch →</a>
+      </div>
+      <!-- Licensing -->
+      <div class="track-card">
+        <div class="track-card-icon"><!-- icon --></div>
+        <div class="track-card-title">Territorial Licensing</div>
+        <ul class="track-card-list">
+          <li>Country / regional license</li>
+          <li>AOX brand + full workflow system</li>
+          <li>Operate AOX in your market</li>
+        </ul>
+        <p class="track-card-desc">License the right to operate a full AOX center in your country or region. You bring the local operation — AOX brings the brand, AI workflow system, clinical protocols, and ongoing support.</p>
+        <a href="#b2b-contact" class="track-card-cta">Get in touch →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     3. INTEGRATION SCENARIOS — dark
+     ════════════════════════════════════════════════════════ -->
+<section class="scenarios-section">
+  <div class="scenarios-inner">
+    <div class="scenarios-intro">
+      <div class="section-label light">How Integration Works</div>
+      <h2>What <em>"bundled"</em> looks like.</h2>
+      <p class="scenarios-intro-sub">When a hardware or software company partners with AOX, clinicians get a complete solution — not just a device, but a production workflow that ships cases.</p>
+    </div>
+
+    <!-- Scenario 1: Scanner -->
+    <div class="scenario-row">
+      <div class="sc-node">
+        <div class="sc-node-label">Partner brings</div>
+        <div class="sc-node-title">Your scanner</div>
+        <div class="sc-node-sub">e.g., All-on-X dedicated IOS</div>
+      </div>
+      <div class="sc-op">+</div>
+      <div class="sc-node">
+        <div class="sc-node-label">AOX delivers</div>
+        <div class="sc-node-title">Design + production</div>
+        <div class="sc-node-sub">Full-arch workflow, scan to ship</div>
+      </div>
+      <div class="sc-op">=</div>
+      <div class="sc-node result">
+        <div class="sc-node-label">Together</div>
+        <div class="sc-node-title">Bundled offering</div>
+        <div class="sc-node-sub">Sell a device + complete case workflow</div>
+      </div>
+    </div>
+
+    <!-- Scenario 2: 3D Printer -->
+    <div class="scenario-row">
+      <div class="sc-node">
+        <div class="sc-node-label">Partner brings</div>
+        <div class="sc-node-title">Your 3D printer</div>
+        <div class="sc-node-sub">Chairside or in-office mill</div>
+      </div>
+      <div class="sc-op">+</div>
+      <div class="sc-node">
+        <div class="sc-node-label">AOX delivers</div>
+        <div class="sc-node-title">Design library</div>
+        <div class="sc-node-sub">STL / exocad-ready templates</div>
+      </div>
+      <div class="sc-op">=</div>
+      <div class="sc-node result">
+        <div class="sc-node-label">Together</div>
+        <div class="sc-node-title">Print-ready ecosystem</div>
+        <div class="sc-node-sub">Your hardware, our design IP</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     4. LICENSING DETAIL
+     TODO: 실제 라이센싱 가능 항목 확인 필요 (대표/본사)
+     ════════════════════════════════════════════════════════ -->
+<section class="licensing-section">
+  <div class="licensing-inner">
+    <div class="licensing-header">
+      <div class="section-label">Territorial Licensing</div>
+      <h2>What an AOX license <em>includes.</em></h2>
+      <p class="licensing-header-sub">Each territorial license is structured as a full operational package — brand, technology, and ongoing support as one.</p>
+    </div>
+    <div class="lic-grid">
+      <div class="lic-card">
+        <div class="lic-card-title">Brand &amp; identity</div>
+        <div class="lic-card-sub">AOX name · visual system · positioning as a full-service center in your market</div>
+      </div>
+      <div class="lic-card">
+        <div class="lic-card-title">AI workflow system</div>
+        <div class="lic-card-sub">Digital design platform · All-on-X protocol · QC methodology · case management</div>
+      </div>
+      <div class="lic-card">
+        <div class="lic-card-title">Training &amp; onboarding</div>
+        <div class="lic-card-sub">Clinical workflow training · team certification · ongoing technical support</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     5. DSO REDIRECT BANNER
+     ════════════════════════════════════════════════════════ -->
+<section class="redirect-section">
+  <div class="redirect-banner">
+    <div class="redirect-banner-left">
+      <div class="redirect-banner-icon"><!-- icon --></div>
+      <div>
+        <div class="redirect-banner-title">Looking for volume pricing as a DSO or group practice?</div>
+        <p class="redirect-banner-sub">This page is for manufacturers and territorial licensees. For multi-location or high-volume case pricing, Design Services is the right starting point.</p>
+      </div>
+    </div>
+    <a href="/solutions/design-services" class="redirect-banner-cta">Go to Design Services →</a>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     6. EXISTING PARTNERS — optional logo strip
+     TODO: 파트너사 로고/명단 확인 필요 (없으면 섹션 제거)
+     ════════════════════════════════════════════════════════ -->
+<section class="logos-section">
+  <div class="logos-inner">
+    <div class="logos-label">Companies we already work with</div>
+    <div class="logo-grid">
+      <!-- TODO: 실제 파트너사 로고 필요 — 없으면 섹션 제거 -->
+      <div class="logo-slot">Logo</div>
+      <div class="logo-slot">Logo</div>
+      <div class="logo-slot">Logo</div>
+      <div class="logo-slot">Logo</div>
+      <div class="logo-slot">Logo</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     7. DIRECT B2B CONTACT
+     TODO: partners@ 이메일 alias / LinkedIn URL 확인 필요
+     ════════════════════════════════════════════════════════ -->
+<section class="b2b-contact-section" id="b2b-contact">
+  <div class="b2b-contact-intro">
+    <div class="section-label" style="text-align:center">Direct Contact</div>
+    <h2>Or reach our partnerships team directly.</h2>
+    <p>Prefer a direct line before filling out the form? We're happy to talk.</p>
+  </div>
+  <div class="contact-simple">
+    <div class="contact-cell">
+      <div class="contact-cell-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <rect x="2" y="4.5" width="16" height="11" rx="2" stroke="var(--p4)" stroke-width="1.3"/>
+          <path d="M2 7l8 5 8-5" stroke="var(--p4)" stroke-width="1.3" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="contact-cell-label">Email</div>
+      <!-- TODO: B2B 전용 이메일 alias 확인 필요 -->
+      <a href="mailto:partners@aoxco.com" class="contact-cell-value">partners@aoxco.com</a>
+      <div class="contact-cell-sub">Partnerships team</div>
+    </div>
+    <div class="contact-cell">
+      <div class="contact-cell-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M4 4h3.5l1.5 3.5-2 1.2c.8 1.8 2 3 3.8 3.8l1.2-2L15.5 12v3.5c0 .8-.7 1.5-1.5 1.5C7.7 17 3 12.3 3 5.5 3 4.7 3.7 4 4.5 4H4z" stroke="var(--p4)" stroke-width="1.3" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="contact-cell-label">Call</div>
+      <a href="tel:+19726801660" class="contact-cell-value">(972) 680-1660</a>
+      <div class="contact-cell-sub">By appointment</div>
+    </div>
+    <div class="contact-cell">
+      <div class="contact-cell-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <rect x="2.5" y="2.5" width="15" height="15" rx="3" stroke="var(--p4)" stroke-width="1.3"/>
+          <path d="M6.5 8v6M6.5 5.5a.5.5 0 100 1 .5.5 0 000-1zM10 14v-3.5c0-1.1.9-2 2-2s2 .9 2 2V14" stroke="var(--p4)" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="contact-cell-label">LinkedIn</div>
+      <!-- TODO: LinkedIn URL 확인 필요 -->
+      <a href="https://linkedin.com/company/aox-lab" class="contact-cell-value" target="_blank" rel="noopener">/company/aox-lab</a>
+      <div class="contact-cell-sub">Connect with biz dev</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     8. CTA
+     ════════════════════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="cta-card">
+    <div>
+      <div class="cta-eyebrow">Let's Build Together</div>
+      <h2>Ready to start the conversation?</h2>
+      <p class="cta-card-sub">Fill out the inquiry form above or reach us directly. We respond within 2 business days.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="#b2b-contact" class="cta-primary">Reach our team →</a>
+      <a href="/about/what-is-aox" class="cta-secondary">Learn about AOX →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        <div class="footer-logo-mark"></div>
+        <span class="footer-logo-text">AOX</span>
+      </div>
+      <p class="footer-desc">AI-powered full-arch workflow center for U.S. implant clinics. Built for real clinical execution.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Solutions</div>
+      <a href="/solutions/all-on-x">All-on-X</a>
+      <a href="/solutions/more-restorations">More Restorations</a>
+      <a href="/solutions/dentures">Dentures</a>
+      <a href="/solutions/design-services">Design Services</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Resources</div>
+      <a href="/resources/cases">Cases</a>
+      <a href="/resources/how-to-start">How to Start</a>
+      <a href="/resources/education">Education</a>
+      <a href="/resources/blog">Blog</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">About</div>
+      <a href="/about/what-is-aox">What is AOX</a>
+      <a href="/about/news">News</a>
+      <a href="/about/partners">Partners</a>
+      <a href="/about/support">Support</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 AOX. Designed for clinical execution.</div>
+</footer>
+
+
+
+</body>
+</html>

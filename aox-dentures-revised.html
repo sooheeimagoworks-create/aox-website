@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dentures — AOX</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --p0:#F5E6FF; --p1:#E4C5FF; --p2:#C980FF; --p3:#A800FF;
+  --p4:#8B00D2; --p5:#69009F; --p6:#3D005C;
+  --n1:#F9F7FC; --n2:#F1EEF6; --n3:#E6E0EF;
+  --n5:#8F7FAA; --n6:#5C4D76; --n7:#2D1F47; --n8:#150A2E;
+  --white:#fff;
+  --font-h:'Plus Jakarta Sans',sans-serif;
+  --font-b:'Inter',sans-serif;
+}
+body { font-family: var(--font-b); background: var(--white); color: var(--n8); -webkit-font-smoothing: antialiased; line-height: 1.6; }
+
+/* TOP BAR */
+.top-bar { position: sticky; top: 0; z-index: 200; background: var(--n8); height: 36px; display: flex; align-items: center; justify-content: center; gap: 28px; font-size: 12px; color: rgba(255,255,255,0.55); }
+.top-bar a { color: rgba(255,255,255,0.55); text-decoration: none; }
+.top-bar .sep { color: rgba(255,255,255,0.2); }
+.top-bar .tb-cta { background: var(--p4); color: #fff; padding: 3px 12px; border-radius: 5px; font-weight: 600; font-size: 11px; text-decoration: none; }
+.top-bar .tb-cta:hover { background: var(--p3); }
+
+/* GNB */
+.gnb { position: sticky; top: 36px; z-index: 100; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--n3); height: 64px; display: flex; align-items: center; padding: 0 120px; }
+.gnb-logo { display: flex; align-items: center; gap: 10px; margin-right: 48px; text-decoration: none; }
+.gnb-logo-mark { width: 30px; height: 30px; background: var(--p4); border-radius: 8px; }
+.gnb-logo-text { font-family: var(--font-h); font-size: 18px; font-weight: 800; color: var(--n8); }
+.gnb-links { display: flex; align-items: center; flex: 1; list-style: none; }
+.gnb-item { position: relative; }
+.gnb-link { display: flex; align-items: center; gap: 4px; padding: 0 16px; height: 64px; font-size: 13px; font-weight: 600; color: var(--n6); text-decoration: none; transition: color .2s; white-space: nowrap; }
+.gnb-link:hover, .gnb-link.active { color: var(--p4); }
+.gnb-link.active { border-bottom: 2px solid var(--p4); }
+.gnb-dropdown { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid var(--n3); border-radius: 12px; padding: 8px; min-width: 240px; box-shadow: 0 8px 32px rgba(139,0,210,0.1); z-index: 200; }
+.gnb-item:hover .gnb-dropdown { display: block; }
+.gnb-dd-item { display: block; padding: 10px 14px; border-radius: 8px; text-decoration: none; font-size: 13px; color: var(--n7); font-weight: 500; transition: background .15s; }
+.gnb-dd-item:hover { background: var(--n1); color: var(--p4); }
+.gnb-dd-item.active { background: var(--p0); color: var(--p4); font-weight: 600; }
+.gnb-dd-item span { display: block; font-size: 11px; color: var(--n5); font-weight: 400; margin-top: 1px; }
+.gnb-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.gnb-signin { font-size: 13px; font-weight: 600; color: var(--n6); text-decoration: none; }
+.gnb-cta { background: var(--p4); color: #fff; font-size: 12px; font-weight: 700; padding: 8px 18px; border-radius: 8px; text-decoration: none; transition: background .2s; }
+.gnb-cta:hover { background: var(--p5); }
+
+/* BREADCRUMB */
+.breadcrumb { padding: 14px 120px; font-size: 12px; color: var(--n5); display: flex; gap: 6px; align-items: center; border-bottom: 1px solid var(--n3); background: var(--n1); }
+.breadcrumb a { color: var(--n5); text-decoration: none; }
+.breadcrumb a:hover { color: var(--p4); }
+.breadcrumb .sep { color: var(--n3); }
+.breadcrumb .current { color: var(--p4); font-weight: 600; }
+
+/* HERO */
+.hero { padding: 64px 120px 56px; background: var(--white); position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -60px; right: -60px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(168,0,255,0.06) 0%, transparent 70%); pointer-events: none; }
+.hero-inner { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: center; }
+.hero-badge { display: inline-flex; align-items: center; gap: 7px; padding: 5px 14px; border-radius: 100px; background: var(--p0); border: 1px solid var(--p1); font-size: 11px; font-weight: 700; color: var(--p4); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 20px; }
+.hero-badge-dot { width: 6px; height: 6px; background: var(--p3); border-radius: 50%; }
+.hero h1 { font-family: var(--font-h); font-size: 52px; font-weight: 800; line-height: 1.1; color: var(--n8); margin-bottom: 18px; max-width: 720px; letter-spacing: -.5px; }
+.hero h1 em { font-style: normal; color: var(--p4); }
+.hero-sub { font-size: 17px; color: var(--n6); max-width: 620px; line-height: 1.65; margin-bottom: 28px; }
+.hero-ctas { display: flex; gap: 12px; margin-bottom: 22px; }
+.hero-btn-primary { padding: 13px 28px; background: var(--p4); color: #fff; border-radius: 12px; font-size: 14px; font-weight: 700; text-decoration: none; transition: background .2s; }
+.hero-btn-primary:hover { background: var(--p5); }
+.hero-btn-secondary { padding: 13px 28px; background: #fff; color: var(--n7); border: 1.5px solid var(--n3); border-radius: 12px; font-size: 14px; font-weight: 700; text-decoration: none; transition: all .2s; }
+.hero-btn-secondary:hover { border-color: var(--p4); color: var(--p4); }
+.hero-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.hero-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--n1); border: 1px solid var(--n3); border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--n7); }
+.hero-chip::before { content: '✓'; color: var(--p4); font-weight: 700; }
+.hero-visual { aspect-ratio: 4/3; background: linear-gradient(140deg, var(--n1), var(--n2)); border: 1px solid var(--n3); border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--n5); font-size: 13px; font-weight: 500; }
+.hero-visual-icon { font-size: 56px; opacity: 0.45; }
+
+/* SECTION COMMON */
+.section-label { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--p4); margin-bottom: 12px; }
+
+/* WHY AOX */
+.why-section { padding: 80px 120px; background: var(--n1); }
+.why-section h2 { font-family: var(--font-h); font-size: 36px; font-weight: 800; color: var(--n8); margin-bottom: 14px; letter-spacing: -.5px; }
+.why-section .why-sub { font-size: 16px; color: var(--n6); max-width: 720px; line-height: 1.65; margin-bottom: 48px; }
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.why-pillar { background: #fff; border: 1px solid var(--n3); border-radius: 20px; padding: 36px; position: relative; transition: all .25s; }
+.why-pillar:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(139,0,210,0.1); border-color: var(--p1); }
+.why-pillar::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--p4); border-radius: 20px 20px 0 0; }
+.why-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--p0); border: 1px solid var(--p1); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 20px; }
+.why-pillar h3 { font-family: var(--font-h); font-size: 20px; font-weight: 800; color: var(--n8); margin-bottom: 12px; }
+.why-pillar p { font-size: 14px; color: var(--n6); line-height: 1.7; }
+
+/* PRODUCT GRID */
+.products-section { padding: 80px 120px; background: var(--white); }
+.products-section h2 { font-family: var(--font-h); font-size: 36px; font-weight: 800; color: var(--n8); margin-bottom: 14px; letter-spacing: -.5px; }
+.products-section .ps-sub { font-size: 16px; color: var(--n6); max-width: 720px; line-height: 1.65; margin-bottom: 36px; }
+.product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.product-card { background: #fff; border: 1px solid var(--n3); border-radius: 18px; overflow: hidden; transition: all .25s; }
+.product-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(139,0,210,0.1); border-color: var(--p1); }
+.product-img { height: 180px; background: linear-gradient(140deg, #fbf4ff, #f3e6ff); display: flex; align-items: center; justify-content: center; font-size: 40px; opacity: 0.55; border-bottom: 1px solid var(--n3); }
+.product-body { padding: 22px 22px 18px; }
+.product-name { font-family: var(--font-h); font-size: 17px; font-weight: 800; color: var(--n8); margin-bottom: 8px; }
+.product-desc { font-size: 13px; color: var(--n6); line-height: 1.6; margin-bottom: 18px; min-height: 40px; }
+.product-cta { display: inline-flex; align-items: center; gap: 4px; padding: 10px 18px; background: var(--p0); color: var(--p4); border: 1px solid var(--p1); border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none; transition: all .2s; }
+.product-cta:hover { background: var(--p4); color: #fff; }
+.product-pricing-note { margin-top: 28px; font-size: 12px; color: var(--n5); text-align: center; padding: 12px; background: var(--n1); border-radius: 8px; }
+
+/* ════════════════════════════════════════════════════ */
+/* ARCHIVE SECTION (MAIN FOCUS)                          */
+/* ════════════════════════════════════════════════════ */
+.archive-section { padding: 80px 120px; background: var(--n1); position: relative; overflow: hidden; }
+.archive-section::before { content: ''; position: absolute; top: -120px; right: -120px; width: 520px; height: 520px; background: radial-gradient(circle, rgba(168,0,255,0.06) 0%, transparent 70%); pointer-events: none; }
+.archive-inner { display: grid; grid-template-columns: 5fr 6fr; gap: 56px; align-items: center; position: relative; z-index: 2; }
+.archive-left h2 { font-family: var(--font-h); font-size: 38px; font-weight: 800; color: var(--n8); line-height: 1.15; letter-spacing: -.5px; margin-bottom: 16px; }
+.archive-left h2 em { font-style: normal; color: var(--p4); }
+.archive-left .archive-sub { font-size: 16px; color: var(--n6); line-height: 1.7; margin-bottom: 32px; }
+.archive-scenarios { display: flex; flex-direction: column; gap: 14px; }
+.archive-scenario { background: #fff; border: 1px solid var(--n3); border-radius: 14px; padding: 20px 22px; display: grid; grid-template-columns: 36px 1fr; gap: 16px; align-items: flex-start; transition: all .2s; }
+.archive-scenario:hover { border-color: var(--p1); box-shadow: 0 6px 20px rgba(139,0,210,0.06); }
+.archive-scenario-num { width: 32px; height: 32px; border-radius: 10px; background: var(--p0); border: 1.5px solid var(--p1); display: flex; align-items: center; justify-content: center; font-family: var(--font-h); font-size: 13px; font-weight: 800; color: var(--p4); }
+.archive-scenario-title { font-family: var(--font-h); font-size: 15px; font-weight: 800; color: var(--n8); margin-bottom: 4px; }
+.archive-scenario-desc { font-size: 13px; color: var(--n6); line-height: 1.6; }
+
+/* Workflow card (right) */
+.archive-flow-card { background: #fff; border: 1px solid var(--n3); border-radius: 22px; padding: 36px 40px; position: relative; }
+.archive-flow-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--p4); margin-bottom: 22px; display: flex; align-items: center; gap: 8px; }
+.archive-flow-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--p3); }
+.archive-flow-list { display: flex; flex-direction: column; gap: 0; position: relative; }
+.archive-flow-step { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 14px 0; position: relative; }
+.archive-flow-step:not(:last-child)::after { content: ''; position: absolute; left: 21px; top: 56px; bottom: -14px; width: 2px; background: linear-gradient(to bottom, var(--p1), var(--p0)); }
+.archive-flow-num { width: 42px; height: 42px; border-radius: 50%; background: var(--p4); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--font-h); font-size: 15px; font-weight: 800; flex-shrink: 0; box-shadow: 0 0 0 5px var(--white), 0 0 0 6px var(--p1); position: relative; z-index: 2; }
+.archive-flow-step-body { padding-top: 8px; }
+.archive-flow-step-title { font-family: var(--font-h); font-size: 14px; font-weight: 800; color: var(--n8); margin-bottom: 4px; }
+.archive-flow-step-meta { font-size: 12px; color: var(--n5); font-weight: 500; }
+.archive-flow-divider { background: linear-gradient(135deg, var(--p0), #f9eaff); border: 1px dashed var(--p1); border-radius: 100px; padding: 10px 18px; margin: 6px 0 6px 58px; display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--p4); }
+.archive-flow-divider::before { content: '✕'; font-size: 13px; font-weight: 800; }
+.archive-flow-foot { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--n3); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.archive-flow-foot-stat { font-family: var(--font-h); font-size: 24px; font-weight: 800; color: var(--p4); line-height: 1; }
+.archive-flow-foot-stat span { font-size: 13px; color: var(--n6); font-weight: 700; margin-left: 4px; }
+.archive-flow-foot-label { font-size: 12px; color: var(--n5); }
+
+/* TESTIMONIAL */
+.testimonial-section { padding: 80px 120px; background: var(--white); }
+.testimonial-section h2 { font-family: var(--font-h); font-size: 36px; font-weight: 800; color: var(--n8); margin-bottom: 48px; letter-spacing: -.5px; }
+.testimonial-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 20px; }
+.t-card { background: var(--n1); border: 1px solid var(--n3); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; }
+.t-card.main { background: var(--n8); color: #fff; }
+.t-card.placeholder { border-style: dashed; align-items: center; justify-content: center; text-align: center; color: var(--n5); }
+.t-quote { font-size: 16px; line-height: 1.65; font-style: italic; margin-bottom: 24px; flex: 1; }
+.t-card.main .t-quote { color: rgba(255,255,255,0.92); }
+.t-author { display: flex; align-items: center; gap: 14px; }
+.t-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--p0); border: 2px solid var(--p1); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.t-card.main .t-avatar { background: rgba(168,0,255,0.25); border-color: rgba(168,0,255,0.4); }
+.t-name { font-size: 14px; font-weight: 700; color: var(--n8); }
+.t-card.main .t-name { color: #fff; }
+.t-role { font-size: 11px; color: var(--n5); margin-top: 2px; }
+.t-card.main .t-role { color: rgba(255,255,255,0.5); }
+.t-placeholder-icon { font-size: 36px; opacity: 0.3; margin-bottom: 12px; }
+.t-placeholder-text { font-size: 13px; line-height: 1.5; max-width: 200px; }
+
+/* INLINE FORM */
+.form-section { padding: 80px 120px; background: var(--n1); }
+.form-card { background: #fff; border: 1px solid var(--n3); border-radius: 24px; padding: 56px; max-width: 720px; margin: 0 auto; }
+.form-card h2 { font-family: var(--font-h); font-size: 30px; font-weight: 800; color: var(--n8); margin-bottom: 10px; letter-spacing: -.3px; }
+.form-card .form-sub { font-size: 15px; color: var(--n6); margin-bottom: 36px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label { font-size: 12px; font-weight: 700; color: var(--n7); letter-spacing: 0.5px; }
+.form-group input, .form-group select { padding: 11px 14px; border: 1.5px solid var(--n3); border-radius: 9px; font-family: var(--font-b); font-size: 13px; color: var(--n8); outline: none; transition: border-color .2s; background: var(--n1); }
+.form-group input:focus, .form-group select:focus { border-color: var(--p4); background: #fff; }
+.form-actions { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+.form-submit { padding: 13px 28px; background: var(--p4); color: #fff; border: none; border-radius: 10px; font-family: var(--font-b); font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s; }
+.form-submit:hover { background: var(--p5); }
+.form-note { font-size: 11px; color: var(--n5); margin-top: 14px; line-height: 1.7; }
+.form-note a { color: var(--p4); text-decoration: none; font-weight: 600; }
+
+/* RELATED */
+.related-section { padding: 80px 120px; background: var(--white); }
+.related-section h3 { font-family: var(--font-h); font-size: 24px; font-weight: 800; color: var(--n8); margin-bottom: 24px; letter-spacing: -.3px; }
+.related-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.related-card { background: var(--n1); border: 1px solid var(--n3); border-radius: 16px; padding: 24px; text-decoration: none; transition: all .25s; display: flex; flex-direction: column; }
+.related-card:hover { border-color: var(--p4); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(139,0,210,0.08); background: #fff; }
+.related-card-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--n5); margin-bottom: 10px; }
+.related-card h4 { font-family: var(--font-h); font-size: 15px; font-weight: 700; color: var(--n8); margin-bottom: 8px; line-height: 1.35; }
+.related-card p { font-size: 12px; color: var(--n6); line-height: 1.6; flex: 1; }
+.related-card-cta { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--p4); margin-top: 14px; }
+
+/* FOOTER */
+.footer { background: var(--n8); padding: 64px 120px 40px; }
+.footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.footer-logo-mark { width: 28px; height: 28px; background: var(--p4); border-radius: 7px; }
+.footer-logo-text { font-family: var(--font-h); font-size: 17px; font-weight: 800; color: #fff; }
+.footer-desc { font-size: 12px; color: rgba(255,255,255,0.3); line-height: 1.7; }
+.footer-col-title { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 16px; }
+.footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none; margin-bottom: 9px; transition: color .2s; }
+.footer-col a:hover { color: #fff; }
+.footer-bottom { padding-top: 28px; font-size: 11px; color: rgba(255,255,255,0.2); }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <a href="tel:+18005550000">📞 (800) 555-0000</a>
+  <span class="sep">|</span>
+  <a href="mailto:info@aoxco.com">✉ info@aoxco.com</a>
+  <span class="sep">|</span>
+  <span>Mon–Fri 8am–5pm CT</span>
+  <span class="sep">|</span>
+  <a href="/get-started" class="tb-cta">Book a Consult →</a>
+</div>
+
+<!-- GNB -->
+<nav class="gnb">
+  <a href="/" class="gnb-logo">
+    <div class="gnb-logo-mark"></div>
+    <span class="gnb-logo-text">AOX</span>
+  </a>
+  <ul class="gnb-links">
+    <li class="gnb-item">
+      <a href="/solutions" class="gnb-link active">
+        Solutions
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="#5C4D76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="gnb-dropdown">
+        <a href="/solutions/all-on-x" class="gnb-dd-item">All-on-X <span>AOX 0–6 full-arch system</span></a>
+        <a href="/solutions/more-restorations" class="gnb-dd-item">More Restorations <span>Crowns, abutments &amp; veneers</span></a>
+        <a href="/solutions/dentures" class="gnb-dd-item active">Dentures <span>Full, partial &amp; flexible</span></a>
+      </div>
+    </li>
+    <li class="gnb-item"><a href="/solutions/design-services" class="gnb-link">Design Services</a></li>
+    <li class="gnb-item">
+      <a href="/resources" class="gnb-link">
+        Resources
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="#5C4D76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="gnb-dropdown">
+        <a href="/resources/cases" class="gnb-dd-item">Cases</a>
+        <a href="/resources/how-to-start" class="gnb-dd-item">How to Start</a>
+        <a href="/resources/education" class="gnb-dd-item">Education</a>
+        <a href="/resources/blog" class="gnb-dd-item">Blog</a>
+      </div>
+    </li>
+    <li class="gnb-item">
+      <a href="/about" class="gnb-link">
+        About
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="#5C4D76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="gnb-dropdown">
+        <a href="/about/what-is-aox" class="gnb-dd-item">What is AOX</a>
+        <a href="/about/news" class="gnb-dd-item">News</a>
+        <a href="/about/partnership" class="gnb-dd-item">Partnership</a>
+        <a href="/about/support" class="gnb-dd-item">Support</a>
+      </div>
+    </li>
+  </ul>
+  <div class="gnb-actions">
+    <a href="/signin" class="gnb-signin">Sign In</a>
+    <a href="/get-started" class="gnb-cta">Book a Consult</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="/">Home</a>
+  <span class="sep">›</span>
+  <a href="/solutions">Solutions</a>
+  <span class="sep">›</span>
+  <span class="current">Dentures</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Full · Partial · Flexible
+      </div>
+      <h1>AOX Quality for <em>Dentures.</em></h1>
+      <p class="hero-sub">
+        Full, partial, and flexible dentures — built around your records, digital or analog. 100% in-house production in Dallas, TX.
+      </p>
+      <div class="hero-ctas">
+        <a href="/get-started" class="hero-btn-primary">Book a Consult</a>
+        <a href="/signup" class="hero-btn-secondary">Sign Up</a>
+      </div>
+      <div class="hero-chips">
+        <span class="hero-chip">Digital + analog records accepted</span>
+        <span class="hero-chip">100% in-house · Dallas, TX</span>
+        <span class="hero-chip">Relines, rebases &amp; repairs</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-visual-icon">🦷</div>
+      <div>Hero photo · Denture</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY AOX -->
+<section class="why-section">
+  <div class="section-label">Why AOX for Dentures</div>
+  <h2>Same Lab. Same Standards. Every Patient.</h2>
+  <p class="why-sub">From a first denture to a remake or repair — the same in-house workflow handles every step.</p>
+  <div class="why-grid">
+    <div class="why-pillar">
+      <div class="why-icon">🦷</div>
+      <h3>Digital or Analog. Either Works.</h3>
+      <p>Send IOS scans, model scans, or analog impressions — whatever you have. Full dentures, partial (cast or flexible), immediate dentures, and existing-denture conversions all accepted.</p>
+    </div>
+    <div class="why-pillar">
+      <div class="why-icon">🏭</div>
+      <h3>Built for Fit.</h3>
+      <p>15+ milling machines, 100% in-house production, FDA-approved materials. Bite, occlusion, and esthetics verified case by case — so every denture seats and feels right the first time.</p>
+    </div>
+    <div class="why-pillar">
+      <div class="why-icon">⚡</div>
+      <h3>Real-Time Support.</h3>
+      <p>Based in Dallas, TX — same time zone as your practice. Fast turnarounds on remakes, relines, rebases, and repairs when you need them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE MAKE -->
+<section class="products-section">
+  <div class="section-label">Dentures Catalog</div>
+  <h2>What We Make</h2>
+  <p class="ps-sub">Full, partial, and flexible dentures — built from analog impressions or intraoral scans, finished in-house.</p>
+
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-img">🦷</div>
+      <div class="product-body">
+        <div class="product-name">Full Denture</div>
+        <p class="product-desc">Restore the full arch with natural-looking esthetics and reliable stability.</p>
+        <a href="/get-started" class="product-cta">Get Quote →</a>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🦷</div>
+      <div class="product-body">
+        <div class="product-name">Partial Denture</div>
+        <p class="product-desc">Replace missing areas with a secure, comfortable fit. Cast or flexible framework.</p>
+        <a href="/get-started" class="product-cta">Get Quote →</a>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🦷</div>
+      <div class="product-body">
+        <div class="product-name">Flexible Denture</div>
+        <p class="product-desc">Lightweight and gentle on tissue — ideal for patients needing a flexible option.</p>
+        <a href="/get-started" class="product-cta">Get Quote →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-pricing-note">
+    Pricing is provided per clinic through consult — request your fee schedule below.
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- ARCHIVE SECTION (메인 포커스)                              -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section class="archive-section">
+  <div class="archive-inner">
+    <div class="archive-left">
+      <div class="section-label">When Patients Need a Remake</div>
+      <h2>Faster — Because the <em>File Is Already There.</em></h2>
+      <p class="archive-sub">
+        Every denture we make is archived as a digital file. Remakes, relines, and adjustments start from there — not from another impression and another shipping cycle.
+      </p>
+
+      <div class="archive-scenarios">
+        <div class="archive-scenario">
+          <div class="archive-scenario-num">A</div>
+          <div>
+            <div class="archive-scenario-title">Same denture, same patient</div>
+            <div class="archive-scenario-desc">Production runs straight from the archived file. No new impression. No re-design.</div>
+          </div>
+        </div>
+        <div class="archive-scenario">
+          <div class="archive-scenario-num">B</div>
+          <div>
+            <div class="archive-scenario-title">Reline, rebase, or mouth change</div>
+            <div class="archive-scenario-desc">Existing design as a starting base + a fresh digital scan. Faster than rebuilding from scratch — and more consistent with the patient's prior fit.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="archive-flow-card">
+      <div class="archive-flow-eyebrow">AOX · Digital Workflow</div>
+
+      <div class="archive-flow-list">
+        <div class="archive-flow-step">
+          <div class="archive-flow-num">1</div>
+          <div class="archive-flow-step-body">
+            <div class="archive-flow-step-title">Patient calls — AOX pulls archived file</div>
+            <div class="archive-flow-step-meta">Day 0 · file always on hand</div>
+          </div>
+        </div>
+
+        <div class="archive-flow-divider">No re-impression · No shipping</div>
+
+        <div class="archive-flow-step">
+          <div class="archive-flow-num">2</div>
+          <div class="archive-flow-step-body">
+            <div class="archive-flow-step-title">In-house production from existing file</div>
+            <div class="archive-flow-step-meta">Day 0–2 · digital, parallel start</div>
+          </div>
+        </div>
+
+        <div class="archive-flow-step">
+          <div class="archive-flow-num">3</div>
+          <div class="archive-flow-step-body">
+            <div class="archive-flow-step-title">Patient arrives — fit ready</div>
+            <div class="archive-flow-step-meta">Day 2–3 · single visit</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="archive-flow-foot">
+        <div>
+          <div class="archive-flow-foot-stat">2–3<span>days</span></div>
+          <div class="archive-flow-foot-label">vs. weeks for re-impression cycle</div>
+        </div>
+        <a href="/get-started" class="hero-btn-primary" style="font-size:13px; padding:11px 22px;">Talk to Our Team →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <div class="section-label">What Doctors Say</div>
+  <h2>First Cases. Lasting Partnerships.</h2>
+
+  <div class="testimonial-grid">
+    <div class="t-card main">
+      <div class="t-quote">"[Quote 1 — denture remake/reline 케이스에서 archive workflow 경험. 수집 필요. 권장 angle: '환자가 다시 임프레션 뜨러 안 와도 됐다' 같은 구체적 일화]"</div>
+      <div class="t-author">
+        <div class="t-avatar">👨‍⚕️</div>
+        <div>
+          <div class="t-name">Doctor name</div>
+          <div class="t-role">Practice · Location · 수집 필요</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-card placeholder">
+      <div class="t-placeholder-icon">💬</div>
+      <div class="t-placeholder-text">
+        <strong>Quote 2 슬롯</strong><br>
+        권장 angle:<br>
+        Volume signal<br>
+        ("매월 X 덴처, AOX에 다 보낸다")
+      </div>
+    </div>
+
+    <div class="t-card placeholder">
+      <div class="t-placeholder-icon">💬</div>
+      <div class="t-placeholder-text">
+        <strong>Quote 3 슬롯</strong><br>
+        권장 angle:<br>
+        Various denture types<br>
+        (full · partial · flexible)
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INLINE FORM -->
+<section class="form-section">
+  <div class="form-card">
+    <h2>Get Your AOX Fee Schedule.</h2>
+    <p class="form-sub">Tell us where to reach you. We'll send a customized fee schedule and walk through your case within one business day.</p>
+    <form>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Name (First &amp; Last)</label>
+          <input type="text" placeholder="Dr. Jane Smith">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@clinic.com">
+        </div>
+        <div class="form-group">
+          <label>Phone (optional)</label>
+          <input type="tel" placeholder="(XXX) XXX-XXXX">
+        </div>
+        <div class="form-group">
+          <label>What kind of denture case do you have in mind?</label>
+          <select>
+            <option>Full denture</option>
+            <option>Partial denture</option>
+            <option>Flexible denture</option>
+            <option>Reline / rebase / repair</option>
+            <option>Multiple cases</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="form-submit">Request Fee Schedule →</button>
+      </div>
+      <p class="form-note">
+        ✓ Response within 1 business day &nbsp;·&nbsp; ✓ No commitment &nbsp;·&nbsp;
+        ✓ Already an AOX customer? <a href="/signin">Sign in →</a>
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- RELATED -->
+<section class="related-section">
+  <h3>What's Next?</h3>
+  <div class="related-grid">
+    <a href="/solutions/all-on-x" class="related-card">
+      <div class="related-card-label">Solutions</div>
+      <h4>All-on-X — AOX 0–6</h4>
+      <p>For patients ready to move from removable to fixed full-arch — same lab, same digital workflow.</p>
+      <div class="related-card-cta">Go to All-on-X →</div>
+    </a>
+    <a href="/solutions/more-restorations" class="related-card">
+      <div class="related-card-label">Solutions</div>
+      <h4>More Restorations</h4>
+      <p>Crowns, abutments, and veneers from the same in-house workflow as your dentures.</p>
+      <div class="related-card-cta">Go to More Restorations →</div>
+    </a>
+    <a href="/resources" class="related-card">
+      <div class="related-card-label">Resources</div>
+      <h4>Resources &amp; Cases</h4>
+      <p>Browse case examples, education content, and workflow guides at your own pace.</p>
+      <div class="related-card-cta">Explore Resources →</div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        <div class="footer-logo-mark"></div>
+        <span class="footer-logo-text">AOX</span>
+      </div>
+      <p class="footer-desc">AI-powered full-arch workflow center for U.S. implant clinics. Built for real clinical execution.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Solutions</div>
+      <a href="/solutions/all-on-x">All-on-X</a>
+      <a href="/solutions/more-restorations">More Restorations</a>
+      <a href="/solutions/dentures">Dentures</a>
+      <a href="/solutions/design-services">Design Services</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Resources</div>
+      <a href="/resources/cases">Cases</a>
+      <a href="/resources/how-to-start">How to Start</a>
+      <a href="/resources/education">Education</a>
+      <a href="/resources/blog">Blog</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">About</div>
+      <a href="/about/what-is-aox">What is AOX</a>
+      <a href="/about/news">News</a>
+      <a href="/about/partnership">Partnership</a>
+      <a href="/about/support">Support</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 AOX. Designed for clinical execution.</div>
+</footer>
+
+</body>
+</html>
