@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Services — AOX</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --p0: #F5E6FF; --p1: #E4C5FF; --p2: #C980FF; --p3: #A800FF;
+  --p4: #8B00D2; --p5: #69009F; --p6: #3D005C;
+  --n1: #F9F7FC; --n2: #F1EEF6; --n3: #E6E0EF;
+  --n5: #8F7FAA; --n6: #5C4D76; --n7: #2D1F47; --n8: #150A2E;
+  --white: #ffffff;
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+body { font-family: var(--font-body); background: var(--white); color: var(--n8); -webkit-font-smoothing: antialiased; line-height: 1.6; }
+
+/* ── TOP BAR ── */
+.top-bar { position: sticky; top: 0; z-index: 200; background: var(--n8); height: 36px; display: flex; align-items: center; justify-content: center; gap: 28px; font-size: 12px; color: rgba(255,255,255,0.55); }
+.top-bar a { color: rgba(255,255,255,0.55); text-decoration: none; }
+.top-bar .sep { color: rgba(255,255,255,0.2); }
+.top-bar .tb-cta { background: var(--p4); color: #fff; padding: 3px 12px; border-radius: 5px; font-weight: 600; font-size: 11px; text-decoration: none; }
+.top-bar .tb-cta:hover { background: var(--p3); }
+
+/* ── GNB (Option C) ── */
+.gnb { position: sticky; top: 36px; z-index: 100; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--n3); height: 64px; display: flex; align-items: center; padding: 0 120px; }
+.gnb-logo { display: flex; align-items: center; gap: 10px; margin-right: 48px; text-decoration: none; }
+.gnb-logo-mark { width: 30px; height: 30px; background: var(--p4); border-radius: 8px; }
+.gnb-logo-text { font-family: var(--font-heading); font-size: 18px; font-weight: 800; color: var(--n8); }
+.gnb-links { display: flex; align-items: center; flex: 1; list-style: none; }
+.gnb-item { position: relative; }
+.gnb-link { display: flex; align-items: center; gap: 4px; padding: 0 16px; height: 64px; font-size: 13px; font-weight: 600; color: var(--n6); text-decoration: none; transition: color .2s; white-space: nowrap; }
+.gnb-link:hover, .gnb-link.active { color: var(--p4); }
+.gnb-link.active { border-bottom: 2px solid var(--p4); }
+.gnb-dropdown { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid var(--n3); border-radius: 12px; padding: 8px; min-width: 240px; box-shadow: 0 8px 32px rgba(139,0,210,0.1); z-index: 200; }
+.gnb-item:hover .gnb-dropdown { display: block; }
+.gnb-dd-item { display: block; padding: 10px 14px; border-radius: 8px; text-decoration: none; font-size: 13px; color: var(--n7); font-weight: 500; transition: background .15s; }
+.gnb-dd-item:hover { background: var(--n1); color: var(--p4); }
+.gnb-dd-item.active { background: var(--p0); color: var(--p4); font-weight: 600; }
+.gnb-dd-item span { display: block; font-size: 11px; color: var(--n5); font-weight: 400; margin-top: 1px; }
+.gnb-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.gnb-signin { font-size: 13px; font-weight: 600; color: var(--n6); text-decoration: none; }
+.gnb-cta { background: var(--p4); color: #fff; font-size: 12px; font-weight: 700; padding: 8px 18px; border-radius: 8px; text-decoration: none; transition: background .2s; }
+.gnb-cta:hover { background: var(--p5); }
+
+/* ── BREADCRUMB ── */
+.breadcrumb { padding: 14px 120px; font-size: 12px; color: var(--n5); display: flex; gap: 6px; align-items: center; border-bottom: 1px solid var(--n3); background: var(--n1); }
+.breadcrumb a { color: var(--n5); text-decoration: none; }
+.breadcrumb a:hover { color: var(--p4); }
+.breadcrumb .sep { color: var(--n3); }
+.breadcrumb .current { color: var(--p4); font-weight: 600; }
+
+/* ── HERO ── */
+.hero { padding: 64px 120px 72px; background: var(--white); position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 640px; height: 640px; background: radial-gradient(circle, rgba(168,0,255,0.07) 0%, transparent 70%); pointer-events: none; }
+.hero-inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; position: relative; }
+.hero-badge { display: inline-flex; align-items: center; gap: 7px; padding: 5px 14px; border-radius: 100px; background: var(--p0); border: 1px solid var(--p1); font-size: 11px; font-weight: 700; color: var(--p4); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 22px; }
+.hero-badge-dot { width: 6px; height: 6px; background: var(--p3); border-radius: 50%; }
+.hero h1 { font-family: var(--font-heading); font-size: 52px; font-weight: 800; line-height: 1.1; color: var(--n8); margin-bottom: 20px; }
+.hero h1 em { font-style: normal; color: var(--p4); }
+.hero-sub { font-size: 17px; color: var(--n6); line-height: 1.65; margin-bottom: 32px; }
+.hero-ctas { display: flex; gap: 12px; margin-bottom: 22px; }
+.hero-btn-primary { padding: 13px 28px; background: var(--p4); color: #fff; border-radius: 12px; font-size: 14px; font-weight: 700; text-decoration: none; transition: background .2s; }
+.hero-btn-primary:hover { background: var(--p5); }
+.hero-btn-secondary { padding: 13px 28px; background: #fff; color: var(--n7); border: 1.5px solid var(--n3); border-radius: 12px; font-size: 14px; font-weight: 700; text-decoration: none; transition: all .2s; }
+.hero-btn-secondary:hover { border-color: var(--p4); color: var(--p4); }
+
+.hero-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.hero-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--n1); border: 1px solid var(--n3); border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--n7); }
+.hero-chip::before { content: '✓'; color: var(--p4); font-weight: 700; }
+
+/* ── HERO RIGHT — Two-Track Speed Callout ── */
+.hero-right { display: flex; flex-direction: column; gap: 16px; }
+.speed-callout { background: var(--n8); border-radius: 24px; padding: 36px 32px; position: relative; overflow: hidden; }
+.speed-callout::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, rgba(168,0,255,0.3) 0%, transparent 65%); pointer-events: none; }
+.speed-title { font-family: var(--font-heading); font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.5); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 24px; position: relative; }
+
+.track { display: flex; align-items: center; gap: 14px; padding: 14px 0; position: relative; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.track:last-child { border-bottom: none; padding-bottom: 4px; }
+.track:first-of-type { padding-top: 4px; }
+.track-icon { width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.track-icon.priority { background: rgba(168,0,255,0.2); border: 1px solid rgba(168,0,255,0.4); }
+.track-icon.standard { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+.track-label-group { flex: 1; min-width: 0; }
+.track-label { font-family: var(--font-heading); font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+.track-detail { font-size: 11px; color: rgba(255,255,255,0.45); }
+.track-arrow { color: rgba(255,255,255,0.3); font-size: 14px; flex-shrink: 0; }
+.track-time { font-family: var(--font-heading); font-size: 18px; font-weight: 800; color: #fff; flex-shrink: 0; }
+.track-time.priority { color: var(--p2); }
+.track-time-unit { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.4); margin-left: 2px; }
+
+.speed-footnote { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.07); font-size: 11px; color: rgba(255,255,255,0.4); position: relative; line-height: 1.5; }
+
+/* ── SECTION COMMON ── */
+.section-label { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--p4); margin-bottom: 12px; }
+
+/* ── WHY AOX (3 pillars) ── */
+.why-section { padding: 80px 120px; background: var(--n1); }
+.why-section h2 { font-family: var(--font-heading); font-size: 36px; font-weight: 800; color: var(--n8); margin-bottom: 14px; }
+.why-section .why-sub { font-size: 16px; color: var(--n6); max-width: 720px; line-height: 1.65; margin-bottom: 48px; }
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.why-pillar { background: #fff; border: 1px solid var(--n3); border-radius: 20px; padding: 36px; position: relative; transition: all .25s; }
+.why-pillar:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(139,0,210,0.1); border-color: var(--p1); }
+.why-pillar::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--p4); border-radius: 20px 20px 0 0; }
+.why-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--p0); border: 1px solid var(--p1); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 20px; }
+.why-pillar h3 { font-family: var(--font-heading); font-size: 20px; font-weight: 800; color: var(--n8); margin-bottom: 12px; }
+.why-pillar p { font-size: 14px; color: var(--n6); line-height: 1.7; }
+
+/* ── WORKFLOW TIMELINE ── */
+.workflow-section { padding: 80px 120px; background: var(--white); }
+.workflow-section h2 { font-family: var(--font-heading); font-size: 36px; font-weight: 800; color: var(--n8); margin-bottom: 14px; }
+.workflow-section .wf-sub { font-size: 16px; color: var(--n6); max-width: 720px; line-height: 1.65; margin-bottom: 48px; }
+.timeline-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; margin-top: 8px; }
+.timeline-track::before { content: ''; position: absolute; top: 32px; left: 10%; right: 10%; height: 2px; background: linear-gradient(to right, var(--p4), var(--p1)); z-index: 0; }
+.tl-step { text-align: center; position: relative; z-index: 1; padding: 0 16px; }
+.tl-num { width: 64px; height: 64px; border-radius: 50%; background: var(--p4); border: 3px solid var(--p0); display: flex; align-items: center; justify-content: center; font-size: 22px; color: #fff; margin: 0 auto 18px; box-shadow: 0 0 0 6px var(--white); transition: transform .2s; }
+.tl-step:hover .tl-num { transform: scale(1.08); }
+.tl-title { font-family: var(--font-heading); font-size: 15px; font-weight: 800; color: var(--n8); margin-bottom: 6px; }
+.tl-desc { font-size: 12px; color: var(--n5); line-height: 1.55; margin-bottom: 10px; }
+.tl-time { display: inline-flex; align-items: center; gap: 4px; background: var(--p0); border: 1px solid var(--p1); color: var(--p4); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+.tl-time-note { display: block; font-size: 10px; color: var(--n5); margin-top: 6px; line-height: 1.4; }
+.workflow-tracknote { margin-top: 40px; padding: 20px 24px; background: var(--n1); border: 1px solid var(--n3); border-radius: 14px; display: flex; align-items: flex-start; gap: 14px; font-size: 13px; color: var(--n6); line-height: 1.6; }
+.workflow-tracknote-icon { font-size: 18px; flex-shrink: 0; }
+.workflow-tracknote strong { color: var(--n8); font-weight: 700; }
+
+/* ── AI PLATFORM HIGHLIGHT ── */
+.ai-section { background: var(--n8); padding: 80px 120px; position: relative; overflow: hidden; }
+.ai-section::before { content: ''; position: absolute; top: -120px; right: -120px; width: 700px; height: 700px; background: radial-gradient(circle, rgba(168,0,255,0.18) 0%, transparent 65%); pointer-events: none; }
+.ai-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; position: relative; }
+.ai-left .section-label { color: var(--p2); }
+.ai-left h2 { font-family: var(--font-heading); font-size: 36px; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 16px; }
+.ai-left h2 em { font-style: normal; color: var(--p2); }
+.ai-left p { font-size: 16px; color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 28px; }
+.ai-stat-row { display: flex; gap: 24px; margin-top: 8px; }
+.ai-stat { border-left: 2px solid rgba(168,0,255,0.4); padding-left: 16px; }
+.ai-stat-num { font-family: var(--font-heading); font-size: 28px; font-weight: 800; color: #fff; line-height: 1; }
+.ai-stat-num span { color: var(--p2); }
+.ai-stat-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+.ai-right { display: flex; flex-direction: column; gap: 12px; }
+.ai-feature { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 22px 24px; display: flex; gap: 16px; align-items: flex-start; transition: all .2s; }
+.ai-feature:hover { background: rgba(168,0,255,0.1); border-color: rgba(168,0,255,0.25); }
+.ai-feat-icon { width: 40px; height: 40px; border-radius: 11px; background: rgba(168,0,255,0.15); border: 1px solid rgba(168,0,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+.ai-feat-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.ai-feat-desc { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.55; }
+
+/* ── COMPATIBLE WITH ── */
+.compat-section { padding: 56px 120px; background: var(--n1); border-bottom: 1px solid var(--n3); }
+.compat-inner { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+.compat-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--n5); white-space: nowrap; flex-shrink: 0; }
+.compat-divider { width: 1px; height: 28px; background: var(--n3); flex-shrink: 0; }
+.compat-items { display: flex; gap: 10px; flex-wrap: wrap; }
+.compat-item { padding: 8px 16px; border-radius: 10px; background: #fff; border: 1px solid var(--n3); font-size: 13px; font-weight: 600; color: var(--n7); }
+.compat-note { margin-left: auto; font-size: 12px; color: var(--n5); }
+
+/* ── TESTIMONIAL ── */
+.testimonial-section { padding: 80px 120px; background: var(--white); }
+.testimonial-section h2 { font-family: var(--font-heading); font-size: 36px; font-weight: 800; color: var(--n8); margin-bottom: 48px; }
+.testimonial-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+.t-card { background: var(--n1); border: 1px solid var(--n3); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; }
+.t-card.main { background: var(--n8); color: #fff; }
+.t-card.placeholder { border-style: dashed; align-items: center; justify-content: center; text-align: center; color: var(--n5); }
+.t-quote { font-size: 16px; line-height: 1.65; font-style: italic; margin-bottom: 24px; flex: 1; }
+.t-card.main .t-quote { color: rgba(255,255,255,0.92); }
+.t-author { display: flex; align-items: center; gap: 14px; }
+.t-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--p0); border: 2px solid var(--p1); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.t-card.main .t-avatar { background: rgba(168,0,255,0.25); border-color: rgba(168,0,255,0.4); }
+.t-name { font-size: 14px; font-weight: 700; color: var(--n8); }
+.t-card.main .t-name { color: #fff; }
+.t-role { font-size: 11px; color: var(--n5); margin-top: 2px; }
+.t-card.main .t-role { color: rgba(255,255,255,0.5); }
+.t-placeholder-icon { font-size: 36px; opacity: 0.3; margin-bottom: 12px; }
+.t-placeholder-text { font-size: 13px; line-height: 1.5; max-width: 220px; }
+
+/* ── INLINE FORM ── */
+.form-section { padding: 80px 120px; background: var(--n1); }
+.form-card { background: #fff; border: 1px solid var(--n3); border-radius: 24px; padding: 56px; max-width: 720px; margin: 0 auto; }
+.form-card h2 { font-family: var(--font-heading); font-size: 30px; font-weight: 800; color: var(--n8); margin-bottom: 10px; }
+.form-card .form-sub { font-size: 15px; color: var(--n6); margin-bottom: 36px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label { font-size: 12px; font-weight: 700; color: var(--n7); letter-spacing: 0.5px; }
+.form-group input, .form-group select { padding: 11px 14px; border: 1.5px solid var(--n3); border-radius: 9px; font-family: var(--font-body); font-size: 13px; color: var(--n8); outline: none; transition: border-color .2s; background: var(--n1); }
+.form-group input:focus, .form-group select:focus { border-color: var(--p4); background: #fff; }
+.form-actions { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+.form-submit { padding: 13px 28px; background: var(--p4); color: #fff; border: none; border-radius: 10px; font-family: var(--font-body); font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s; }
+.form-submit:hover { background: var(--p5); }
+.form-note { font-size: 11px; color: var(--n5); margin-top: 14px; line-height: 1.7; }
+.form-note a { color: var(--p4); text-decoration: none; font-weight: 600; }
+
+/* ── RELATED ── */
+.related-section { padding: 80px 120px 0; background: var(--white); }
+.related-section h3 { font-family: var(--font-heading); font-size: 24px; font-weight: 800; color: var(--n8); margin-bottom: 24px; }
+.related-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; padding-bottom: 80px; }
+.related-card { background: var(--n1); border: 1px solid var(--n3); border-radius: 16px; padding: 24px; text-decoration: none; transition: all .25s; display: flex; flex-direction: column; }
+.related-card:hover { border-color: var(--p4); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(139,0,210,0.08); background: #fff; }
+.related-card-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--n5); margin-bottom: 10px; }
+.related-card h4 { font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: var(--n8); margin-bottom: 8px; line-height: 1.35; }
+.related-card p { font-size: 12px; color: var(--n6); line-height: 1.6; flex: 1; }
+.related-card-cta { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--p4); margin-top: 14px; }
+
+/* ── BULK PARTNERSHIP RIBBON ── */
+.bulk-section { padding: 56px 120px 72px; background: var(--n1); }
+.bulk-card { background: var(--n8); border-radius: 20px; padding: 40px 48px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: center; position: relative; overflow: hidden; }
+.bulk-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 320px; height: 320px; background: radial-gradient(circle, rgba(168,0,255,0.18) 0%, transparent 65%); pointer-events: none; }
+.bulk-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(168,0,255,0.7); margin-bottom: 10px; position: relative; }
+.bulk-card h3 { font-family: var(--font-heading); font-size: 26px; font-weight: 800; color: #fff; margin-bottom: 12px; line-height: 1.25; position: relative; }
+.bulk-card p { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.6; margin-bottom: 0; position: relative; }
+.bulk-right { display: flex; flex-direction: column; gap: 10px; position: relative; }
+.bulk-point { font-size: 13px; color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 8px; }
+.bulk-point::before { content: '✓'; color: var(--p2); font-weight: 700; flex-shrink: 0; }
+.bulk-cta { display: inline-flex; align-items: center; gap: 6px; padding: 11px 20px; background: var(--p3); color: #fff; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; align-self: flex-start; margin-top: 8px; transition: background .2s; }
+.bulk-cta:hover { background: var(--p4); }
+
+/* ── FOOTER ── */
+.footer { background: var(--n8); padding: 64px 120px 40px; }
+.footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.footer-logo-mark { width: 28px; height: 28px; background: var(--p4); border-radius: 7px; }
+.footer-logo-text { font-family: var(--font-heading); font-size: 17px; font-weight: 800; color: #fff; }
+.footer-desc { font-size: 12px; color: rgba(255,255,255,0.3); line-height: 1.7; }
+.footer-col-title { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 16px; }
+.footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none; margin-bottom: 9px; transition: color .2s; }
+.footer-col a:hover { color: #fff; }
+.footer-bottom { padding-top: 28px; font-size: 11px; color: rgba(255,255,255,0.2); }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <a href="tel:+18005550000">📞 (800) 555-0000</a>
+  <span class="sep">|</span>
+  <a href="mailto:info@aoxco.com">✉ info@aoxco.com</a>
+  <span class="sep">|</span>
+  <span>Mon–Fri 8am–5pm CT</span>
+  <span class="sep">|</span>
+  <a href="/get-started" class="tb-cta">Talk to Our Team →</a>
+</div>
+
+<!-- GNB Option C -->
+<nav class="gnb">
+  <a href="/" class="gnb-logo">
+    <div class="gnb-logo-mark"></div>
+    <span class="gnb-logo-text">AOX</span>
+  </a>
+  <ul class="gnb-links">
+    <li class="gnb-item">
+      <a href="/solutions" class="gnb-link">
+        Solutions
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="#5C4D76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="gnb-dropdown">
+        <a href="/solutions/all-on-x" class="gnb-dd-item">All-on-X <span>AOX 0–6 full-arch system</span></a>
+        <a href="/solutions/more-restorations" class="gnb-dd-item">More Restorations <span>Crowns, abutments &amp; veneers</span></a>
+        <a href="/solutions/dentures" class="gnb-dd-item">Dentures <span>Full, partial &amp; flexible</span></a>
+      </div>
+    </li>
+    <li class="gnb-item">
+      <a href="/solutions/design-services" class="gnb-link active">Design Services</a>
+    </li>
+    <li class="gnb-item">
+      <a href="/resources" class="gnb-link">
+        Resources
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="#5C4D76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="gnb-dropdown">
+        <a href="/resources/cases" class="gnb-dd-item">Cases</a>
+        <a href="/resources/how-to-start" class="gnb-dd-item">How to Start</a>
+        <a href="/resources/education" class="gnb-dd-item">Education</a>
+        <a href="/resources/blog" class="gnb-dd-item">Blog</a>
+      </div>
+    </li>
+    <li class="gnb-item">
+      <a href="/about" class="gnb-link">
+        About
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="#5C4D76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="gnb-dropdown">
+        <a href="/about/what-is-aox" class="gnb-dd-item">What is AOX</a>
+        <a href="/about/news" class="gnb-dd-item">News</a>
+        <a href="/about/partnership" class="gnb-dd-item">Partnership</a>
+        <a href="/about/support" class="gnb-dd-item">Support</a>
+      </div>
+    </li>
+  </ul>
+  <div class="gnb-actions">
+    <a href="/signin" class="gnb-signin">Sign In</a>
+    <a href="/get-started" class="gnb-cta">Talk to Our Team</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="/">Home</a>
+  <span class="sep">›</span>
+  <span class="current">Design Services</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        AI-Powered · Design Only · Built for Scale
+      </div>
+      <h1>Design in <em>30 Minutes.</em><br>At Any Volume.</h1>
+      <p class="hero-sub">
+        AOX Design Services delivers production-ready full-arch prosthetic design — powered by proprietary AI built specifically for full-arch dentistry. For DSOs, multi-location practices, and clinics with in-house production who need design turnaround in minutes, not days.
+      </p>
+      <div class="hero-ctas">
+        <a href="/get-started" class="hero-btn-primary">Talk to Our Design Team</a>
+        <a href="/resources/blog?type=cases" class="hero-btn-secondary">See Real Cases →</a>
+      </div>
+      <div class="hero-chips">
+        <span class="hero-chip">Proprietary AI engine</span>
+        <span class="hero-chip">Priority booking for surgery-day cases</span>
+        <span class="hero-chip">Same AI engine, your production</span>
+      </div>
+    </div>
+
+    <!-- Hero Right: Two-Track Speed Callout -->
+    <div class="hero-right">
+      <div class="speed-callout">
+        <div class="speed-title">Two Tracks. Same Engine.</div>
+
+        <div class="track">
+          <div class="track-icon priority">⚡</div>
+          <div class="track-label-group">
+            <div class="track-label">Priority Booking</div>
+            <div class="track-detail">For surgery-day &amp; immediate-loading cases</div>
+          </div>
+          <span class="track-arrow">→</span>
+          <div class="track-time priority">30<span class="track-time-unit">min</span></div>
+        </div>
+
+        <div class="track">
+          <div class="track-icon standard">📅</div>
+          <div class="track-label-group">
+            <div class="track-label">Standard</div>
+            <div class="track-detail">Final &amp; non-urgent design cases</div>
+          </div>
+          <span class="track-arrow">→</span>
+          <div class="track-time">24–48<span class="track-time-unit">hr</span></div>
+        </div>
+
+        <p class="speed-footnote">⓵ 30-min track requires priority booking in advance · Schedule per-case or via volume agreement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY AOX DESIGN SERVICES — 3 Pillars -->
+<section class="why-section">
+  <div class="section-label">Why AOX Design Services</div>
+  <h2>Same Standards. Built for Scale.</h2>
+  <p class="why-sub">
+    The AOX design engine, applied to your production capacity — wherever it is.
+  </p>
+  <div class="why-grid">
+    <div class="why-pillar">
+      <div class="why-icon">🦷</div>
+      <h3>Every Scanner. Every Case.</h3>
+      <p>Compatible with every IOS system. Submit any full-arch case from your existing digital workflow — Immediate Provisional, Final, or Custom Base.</p>
+    </div>
+    <div class="why-pillar">
+      <div class="why-icon">🏭</div>
+      <h3>Built for Precision.</h3>
+      <p>Proprietary AI engine + clinical validation + accuracy verification. Every design passes occlusion, emergence, clearance, and prosthetic fit checks before delivery. Scaled to volume without scaled-down quality.</p>
+    </div>
+    <div class="why-pillar">
+      <div class="why-icon">⚡</div>
+      <h3>Real-Time Support.</h3>
+      <p>Based in Dallas, TX — same time zone as your operations. Direct access to IOS experts for case-by-case questions, capacity planning, and integration with your team's workflow.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOW TIMELINE -->
+<section class="workflow-section">
+  <div class="section-label">How It Works</div>
+  <h2>Submit. Design. Deliver.</h2>
+  <p class="wf-sub">The entire design workflow built around your case schedule — not the other way around.</p>
+
+  <div class="timeline-track">
+    <div class="tl-step">
+      <div class="tl-num">📤</div>
+      <div class="tl-title">Submit Records</div>
+      <div class="tl-desc">Upload intraoral scans, hybrid impressions, or conventional models — all accepted</div>
+      <div class="tl-time">~10 min</div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-num">🤖</div>
+      <div class="tl-title">AI Design</div>
+      <div class="tl-desc">Proprietary AI generates the full-arch prosthetic design with clinical validation</div>
+      <div class="tl-time">~30 min Priority</div>
+      <span class="tl-time-note">· 24–48 hr Standard</span>
+    </div>
+    <div class="tl-step">
+      <div class="tl-num">✅</div>
+      <div class="tl-title">Design Review</div>
+      <div class="tl-desc">Quick visual review in your portal — approve esthetic and functional fit, or request revisions</div>
+      <div class="tl-time">~10 min</div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-num">📁</div>
+      <div class="tl-title">File Delivery</div>
+      <div class="tl-desc">Production-ready STL delivered directly — print, mill, or fabricate as you prefer</div>
+      <div class="tl-time">Instant</div>
+    </div>
+  </div>
+
+  <div class="workflow-tracknote">
+    <span class="workflow-tracknote-icon">⓵</span>
+    <div>
+      <strong>30-min Priority track</strong> is for surgery-day Temp/Provisional cases — STL delivered for clinic to print and place same day. <strong>Standard 24–48 hr track</strong> covers Final &amp; Custom Base cases without prebooking. Priority booking required in advance for the 30-min track.
+    </div>
+  </div>
+</section>
+
+<!-- AI PLATFORM HIGHLIGHT -->
+<section class="ai-section">
+  <div class="ai-inner">
+    <div class="ai-left">
+      <div class="section-label">The Technology Behind It</div>
+      <h2>Built for Full-Arch.<br><em>Faster, At Scale.</em></h2>
+      <p>AOX's design engine is a proprietary AI platform developed specifically for full-arch dental prosthetics — not adapted from a general-purpose CAD tool. Years of clinical case data and design validation are built into every output. The result is a system that understands the anatomy, the prosthetic rules, and the clinical constraints that matter.</p>
+      <div class="ai-stat-row">
+        <div class="ai-stat">
+          <div class="ai-stat-num">~<span>30</span> min</div>
+          <div class="ai-stat-label">Priority turnaround</div>
+        </div>
+        <div class="ai-stat">
+          <div class="ai-stat-num">100<span>%</span></div>
+          <div class="ai-stat-label">Full-arch focused</div>
+        </div>
+        <div class="ai-stat">
+          <div class="ai-stat-num"><span>All</span></div>
+          <div class="ai-stat-label">Scan types accepted</div>
+        </div>
+      </div>
+    </div>
+    <div class="ai-right">
+      <div class="ai-feature">
+        <div class="ai-feat-icon">🧠</div>
+        <div>
+          <div class="ai-feat-title">Proprietary AI — Purpose-Built</div>
+          <div class="ai-feat-desc">Designed from the ground up for full-arch dentistry. Not a general CAD tool with AI added on — a dedicated design engine trained on clinical full-arch cases.</div>
+        </div>
+      </div>
+      <div class="ai-feature">
+        <div class="ai-feat-icon">⚡</div>
+        <div>
+          <div class="ai-feat-title">Surgery-Day Capable</div>
+          <div class="ai-feat-desc">Priority track produces design fast enough for same-day immediate-loading workflows. STL ready before the patient leaves the chair.</div>
+        </div>
+      </div>
+      <div class="ai-feature">
+        <div class="ai-feat-icon">🔍</div>
+        <div>
+          <div class="ai-feat-title">Clinically Validated Output</div>
+          <div class="ai-feat-desc">Every design passes occlusion, emergence, clearance, and prosthetic fit checks before reaching your review queue.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPATIBLE WITH -->
+<section class="compat-section">
+  <div class="compat-inner">
+    <div class="compat-label">Works With</div>
+    <div class="compat-divider"></div>
+    <div class="compat-items">
+      <span class="compat-item">Intraoral Scans</span>
+      <span class="compat-item">Hybrid Impressions</span>
+      <span class="compat-item">Conventional Models</span>
+      <span class="compat-item">3D Printers</span>
+      <span class="compat-item">In-House Mills</span>
+    </div>
+    <div class="compat-note">STL delivered in compatible format per your production setup</div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <div class="section-label">What Doctors Say</div>
+  <h2>Surgery Day. Design Ready.</h2>
+
+  <div class="testimonial-grid">
+    <!-- Main quote — Dr. Abazie placeholder -->
+    <div class="t-card main">
+      <div class="t-quote">"[Dr. Abazie quote — surgery-day immediate loading 경험. 수집 필요. 권장 angle: 케이스 시작 전에 design이 준비되어 있었다 / 프린터 시작 시점에 file이 들어왔다 같은 구체 일화]"</div>
+      <div class="t-author">
+        <div class="t-avatar">👨‍⚕️</div>
+        <div>
+          <div class="t-name">Dr. Abazie</div>
+          <div class="t-role">Immediate loading specialist · Quote 수집 필요</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Placeholder 2 — DSO quote -->
+    <div class="t-card placeholder">
+      <div class="t-placeholder-icon">💬</div>
+      <div class="t-placeholder-text">
+        <strong>DSO 발화 슬롯</strong><br>
+        권장 angle:<br>
+        Capacity / cost 관점<br>
+        ("매월 X case 외주 디자인" /<br>
+        "internal team 키울 필요 없이<br>
+        capacity 확장")
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INLINE FORM -->
+<section class="form-section">
+  <div class="form-card">
+    <h2>Talk to Our Design Team.</h2>
+    <p class="form-sub">Tell us about your operation. We'll match a design advisor within one business day.</p>
+    <form>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Name (First &amp; Last)</label>
+          <input type="text" placeholder="Dr. Jane Smith">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@practice.com">
+        </div>
+        <div class="form-group">
+          <label>Practice / Organization Name</label>
+          <input type="text" placeholder="Your Practice or Organization">
+        </div>
+        <div class="form-group">
+          <label>What's your typical case volume?</label>
+          <select>
+            <option>Single case</option>
+            <option>Few per month</option>
+            <option>DSO or Bulk volume</option>
+            <option>Not sure</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="form-submit">Request Consultation →</button>
+      </div>
+      <p class="form-note">
+        ✓ Response within 1 business day &nbsp;·&nbsp; ✓ No commitment &nbsp;·&nbsp;
+        ✓ Already an AOX customer? <a href="/signin">Sign in →</a>
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- RELATED PAGES -->
+<section class="related-section">
+  <h3>What's Next?</h3>
+  <div class="related-grid">
+    <a href="/solutions/all-on-x" class="related-card">
+      <div class="related-card-label">Solutions</div>
+      <h4>All-on-X — AOX 0–6</h4>
+      <p>Need design AND manufacturing? See AOX's full-service full-arch system — end-to-end with the same workflow.</p>
+      <div class="related-card-cta">Go to All-on-X →</div>
+    </a>
+    <a href="/solutions/more-restorations" class="related-card">
+      <div class="related-card-label">Solutions</div>
+      <h4>More Restorations</h4>
+      <p>Single tooth, bridges, abutments, veneers — same digital workflow, full-service production.</p>
+      <div class="related-card-cta">Go to More Restorations →</div>
+    </a>
+    <a href="/resources" class="related-card">
+      <div class="related-card-label">Resources</div>
+      <h4>Resources &amp; Cases</h4>
+      <p>Browse case examples, education content, and integration guides at your own pace.</p>
+      <div class="related-card-cta">Explore Resources →</div>
+    </a>
+  </div>
+</section>
+
+<!-- BULK PARTNERSHIP RIBBON (Footer 직전) -->
+<section class="bulk-section">
+  <div class="bulk-card">
+    <div class="bulk-left">
+      <div class="bulk-label">Bulk Partnership</div>
+      <h3>Volume Operations? Let's Build Together.</h3>
+      <p>For DSOs and multi-location practices: AOX offers capacity-based partnership agreements with predictable throughput, integrated workflow, and a dedicated point of contact.</p>
+    </div>
+    <div class="bulk-right">
+      <div class="bulk-point">Capacity 합의 (monthly volume commit)</div>
+      <div class="bulk-point">Integrated workflow with your team</div>
+      <div class="bulk-point">Dedicated AOX point of contact</div>
+      <a href="/contact?subject=bulk" class="bulk-cta">Discuss Bulk Partnership →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER (Option C 정렬) -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        <div class="footer-logo-mark"></div>
+        <span class="footer-logo-text">AOX</span>
+      </div>
+      <p class="footer-desc">AI-powered full-arch workflow center for U.S. implant clinics. Built for real clinical execution.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Solutions</div>
+      <a href="/solutions/all-on-x">All-on-X</a>
+      <a href="/solutions/more-restorations">More Restorations</a>
+      <a href="/solutions/dentures">Dentures</a>
+      <a href="/solutions/design-services">Design Services</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Resources</div>
+      <a href="/resources/cases">Cases</a>
+      <a href="/resources/how-to-start">How to Start</a>
+      <a href="/resources/education">Education</a>
+      <a href="/resources/blog">Blog</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">About</div>
+      <a href="/about/what-is-aox">What is AOX</a>
+      <a href="/about/news">News</a>
+      <a href="/about/partnership">Partnership</a>
+      <a href="/about/support">Support</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 AOX. Designed for clinical execution.</div>
+</footer>
+
+</body>
+</html>
